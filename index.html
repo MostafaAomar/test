@@ -412,6 +412,39 @@ body:not(.rf-teacher) [data-teacher-only]{display:none!important}
 @media(max-width:760px){#rf-toolbar button{padding:7px 10px;font-size:12px}.rf-video-bar{min-height:27px;padding:3px 6px;font-size:11px}.rf-video-edit{min-height:22px;padding:3px 6px!important;font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.rf-video-window{scroll-behavior:auto}}
 </style>
+<style id="rf-mobile-fit">
+/* Mobile fit: interactive controls keep a constant, compact on-screen size at any zoom.
+   --rf-k = 1/zoom is updated by the viewer (see apply()). */
+:root{--rf-k:1}
+
+/* Exercise button row (اكتب / توصيل / ↻) */
+.rf-ex-row{transform:translate(0,-50%) scale(var(--rf-k))!important;transform-origin:left center;gap:4px}
+.rf-ex-row .rf-pin{padding:3px 9px;font-size:11px;border-width:1.5px;line-height:1.25}
+.rf-ex-row .rf-retry{padding:3px 8px;font-size:11px;border-width:1.5px;line-height:1.25}
+
+/* Other pins (teacher mode / standalone) */
+.rf-pin{transform:translate(-50%,-50%) scale(var(--rf-k));font-size:11px}
+
+/* Match dots: smaller to the eye, still easy to hit (invisible 44px touch area) */
+.rf-match-point{width:18px;height:18px;border-width:2px;transform:translate(-50%,-50%) scale(var(--rf-k));animation-duration:2.2s}
+.rf-match-point::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
+.rf-match-point:active{transform:translate(-50%,-50%) scale(calc(var(--rf-k)*1.2))}
+.rf-match-line{stroke-width:4}
+
+/* Choice buttons */
+.rf-choice-question,.rf-choice-answer{transform:translate(-50%,-50%) scale(var(--rf-k));min-height:24px;padding:3px 9px;font-size:12px;border-width:1.5px}
+
+/* Writing / colour palette */
+.rf-write-toolbar{right:auto;width:calc(100% / var(--rf-k));height:26px;padding:3px 5px;gap:5px;transform:scale(var(--rf-k));transform-origin:0 0;background:#ffffffcc}
+.rf-write-toolbar button{width:18px;height:18px;min-width:18px;min-height:18px}
+.rf-write-toolbar .rf-write-eraser{width:28px;height:20px}
+.rf-write-toolbar .rf-write-eraser svg{width:14px;height:14px}
+.rf-write-canvas{top:calc(26px * var(--rf-k));height:calc(100% - 26px * var(--rf-k))}
+.rf-write-area.rf-write-compact .rf-write-canvas{top:0;height:100%}
+.rf-write-clear{transform:scale(var(--rf-k));transform-origin:top right}
+.rf-resize,.rf-write-resize{transform:scale(var(--rf-k));transform-origin:bottom right}
+</style>
+
 <div id="rf-panel"><div id="rf-box">
   <h2 id="rf-heading">إعداد النشاط</h2>
   <label>نوع النشاط</label><select id="rf-type">
@@ -1164,13 +1197,14 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
 
    if(teacher){
      let drag=null,resizeDrag=null;
+      const liveActivity=()=>activities.find(x=>String(x.id)===String(activity.id))||activity;
      const start=(event,resizing)=>{
        if(!teacher||!event.isPrimary||event.button!==0)return;
        if(!resizing&&event.target.closest('button'))return;
        event.preventDefault();event.stopPropagation();
        const handle=event.currentTarget;
        try{handle.setPointerCapture(event.pointerId);}catch(_){ }
-       const original={...box};
+       const original={...(liveActivity().videoBox||box)}; /* start from the SAVED size/position, not the stale one captured at build time */
        const rect=slot.getBoundingClientRect();
        const state={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,moved:false,original,current:{...original},rect};
        if(resizing)resizeDrag=state;else drag=state;
@@ -1199,10 +1233,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
        if(resizing)resizeDrag=null;else drag=null;
        if(!state.moved)return;
        if(cancelled){renderPins();return;}
-       const previous=activity.videoBox?{...activity.videoBox}:initialVideoBox(activity);
-       activity.videoBox={...state.current};
-       if(!save()){
-         activity.videoBox=previous;status('تعذّر حفظ موضع أو حجم نافذة الفيديو.');
+       const target=liveActivity();const previous=target.videoBox?{...target.videoBox}:initialVideoBox(target);target.videoBox={...state.current};if(!save()){target.videoBox=previous;status('تعذّر حفظ موضع أو حجم نافذة الفيديو.');
        }else status(resizing?'تم حفظ حجم نافذة الفيديو.':'تم حفظ موضع نافذة الفيديو.');
        renderPins();
      };
@@ -1529,7 +1560,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
      const data='<script>window.RF_PAGE_DATA='+safeJson(pages)+';window.RF_ACTIVITIES='+safeJson(activities)+';window.RF_DRAWINGS='+safeJson(drawings)+';window.RF_MATCH_ANSWERS='+safeJson(matchAnswers)+';window.RF_WRITING_DRAWINGS='+safeJson(writingDrawings)+';window.RF_CHOICE_ANSWERS='+safeJson(choiceAnswers)+';window.RF_FILL_ANSWERS='+safeJson(fillAnswers)+';window.RF_TEXT_ANSWERS='+safeJson(textAnswers)+';<\/script>'+
        '<style>#rf-teacher-bar,#rf-mode, #rf-add,#rf-pdf,#rf-export-book,#rf-export,#rf-import,#rf-file,[data-teacher-only]{display:none!important}#rf-panel{display:none!important}</style>';
      const marker='<script>\n(function(){';
-     const source=document.documentElement.outerHTML;
+     const snap=document.documentElement.cloneNode(true);const snapStatus=snap.querySelector('#rf-status');if(snapStatus){snapStatus.textContent='';snapStatus.classList.remove('show');}const snapBody=snap.querySelector('body');if(snapBody)snapBody.classList.remove('rf-teacher');const source=snap.outerHTML;
      if(!source.includes(marker))throw new Error('تعذّر تجهيز نسخة الطالب.');
      const html=source.replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>','').replace(marker,data+marker);
      const name=((document.querySelector('h1').textContent||'interactive-book').trim().replace(/[\\/:*?"<>|]/g,'')||'interactive-book')+'-student.html';
@@ -2156,6 +2187,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
     clampView();
     if(animate){wrap.classList.add('anim');clearTimeout(animTimer);animTimer=setTimeout(()=>wrap.classList.remove('anim'),260);}
     wrap.style.transform='translate('+view.tx.toFixed(2)+'px,'+view.ty.toFixed(2)+'px) scale('+view.scale.toFixed(4)+')';
+    document.documentElement.style.setProperty('--rf-k',(1/view.scale).toFixed(4));
     const z=$('rf-zfit'); if(z)z.textContent=Math.round(view.scale*100)+'%';
   }
   function zoomEnd(){
@@ -2345,7 +2377,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   $('scrub').addEventListener('input',armScrub);
 
   // status toast
-  const st=$('rf-status'); let toastTimer=0;
+  const st=$('rf-status'); let toastTimer=0; st.textContent=''; st.classList.remove('show');
   new MutationObserver(()=>{
     if(!st.textContent.trim()){st.classList.remove('show');return;}
     st.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>st.classList.remove('show'),4500);
