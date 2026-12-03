@@ -432,9 +432,15 @@ body:not(.rf-teacher) [data-teacher-only]{display:none!important}
 .rf-video-edit{flex:0 0 auto;width:auto!important;height:auto!important;min-height:24px;padding:4px 8px!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:6px!important;background:#fff!important;color:#182849!important;font:700 11px/1.2 system-ui,sans-serif!important;box-shadow:none!important}
 .rf-video-frame{position:relative;flex:1 1 auto;min-width:0;min-height:0;background:#000;direction:ltr}
 .rf-video-frame iframe{display:block;width:100%;height:100%;border:0;background:#000}
-.rf-video-window.teacher .rf-video-frame iframe{pointer-events:none}
 .rf-video-missing{display:flex;width:100%;height:100%;align-items:center;justify-content:center;padding:12px;color:#fff;text-align:center;font:13px system-ui,sans-serif}
 .rf-video-resize{position:absolute;right:1px;bottom:1px;z-index:4;width:16px;height:16px;border:2px solid #fff;border-radius:4px 0 8px 0;background:#1674d1;cursor:nwse-resize;touch-action:none}
+/* Student mode: never show teacher video controls */
+body:not(.rf-teacher) .rf-video-edit,
+body:not(.rf-teacher) .rf-video-resize,
+body:not(.rf-teacher) .rf-video-quick-edit {
+  display: none !important;
+  pointer-events: none !important;
+}
 .rf-video-hide{flex:0 0 auto;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;padding:0!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:6px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;font:700 18px/1 system-ui,sans-serif!important;box-shadow:none!important;cursor:pointer!important}
 .rf-video-minimized{position:absolute;z-index:16;display:flex;align-items:center;gap:6px;max-width:70%;direction:rtl}
 .rf-video-restore{width:auto!important;height:auto!important;min-height:32px;padding:7px 12px!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:999px!important;background:linear-gradient(135deg,#263b68,#162445)!important;color:#fff!important;font:700 12px/1.2 system-ui,sans-serif!important;box-shadow:0 4px 12px rgba(0,0,0,.35)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1219,12 +1225,12 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
          renderPins();status('تم إظهار نافذة الفيديو.');
        });
        minimized.appendChild(restore);
-       if(teacher){
-         const quickEdit=document.createElement('button');quickEdit.type='button';quickEdit.className='rf-video-quick-edit';quickEdit.textContent='تحرير';
-         quickEdit.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();edit(activity);});
-         minimized.appendChild(quickEdit);
-       }
+       const quickEdit=document.createElement('button');quickEdit.type='button';quickEdit.className='rf-video-quick-edit';quickEdit.textContent='تحرير';quickEdit.hidden=!teacher;
+       quickEdit.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();edit(activity);});
+       minimized.appendChild(quickEdit);
      }
+     const quickEdit=minimized.querySelector('.rf-video-quick-edit');
+     if(quickEdit)quickEdit.hidden=!teacher;
      const restoreButton=minimized.querySelector('.rf-video-restore');
      if(restoreButton)restoreButton.textContent='▶ '+(activity.label||'فيديو الدرس');
      Object.assign(minimized.style,{left:box.x+'%',top:box.y+'%'});
@@ -1237,6 +1243,10 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
      windowBox.style.display='flex';
      windowBox.classList.toggle('teacher',teacher);
      Object.assign(windowBox.style,{left:box.x+'%',top:box.y+'%',width:box.width+'%',height:box.height+'%'});
+     const editButton=windowBox.querySelector('.rf-video-edit');
+     if(editButton)editButton.hidden=!teacher;
+     const resizeHandle=windowBox.querySelector('.rf-video-resize');
+     if(resizeHandle)resizeHandle.hidden=!teacher;
      const title=windowBox.querySelector('.rf-video-title');
      if(title)title.textContent=activity.label||'فيديو الدرس';
      const frame=windowBox.querySelector('.rf-video-frame');
@@ -1268,12 +1278,10 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
    const bar=document.createElement('div');bar.className='rf-video-bar';
    const title=document.createElement('span');title.className='rf-video-title';title.textContent=activity.label||'فيديو الدرس';
    bar.appendChild(title);
-   if(teacher){
-     const editButton=document.createElement('button');editButton.type='button';editButton.className='rf-video-edit';editButton.textContent='تحرير الرابط';
-     editButton.addEventListener('pointerdown',event=>event.stopPropagation());
-     editButton.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();edit(activity);});
-     bar.appendChild(editButton);
-   }
+   const editButton=document.createElement('button');editButton.type='button';editButton.className='rf-video-edit';editButton.textContent='تحرير الرابط';editButton.hidden=!teacher;
+   editButton.addEventListener('pointerdown',event=>event.stopPropagation());
+   editButton.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();edit(activity);});
+   bar.appendChild(editButton);
    const hideButton=document.createElement('button');hideButton.type='button';hideButton.className='rf-video-hide';hideButton.textContent='×';hideButton.title='إخفاء الفيديو';hideButton.setAttribute('aria-label','إخفاء الفيديو');
    hideButton.addEventListener('pointerdown',event=>event.stopPropagation());
    hideButton.addEventListener('click',event=>{
@@ -1296,63 +1304,61 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
    }
    windowBox.append(bar,frame);
 
-   if(teacher){
-     let drag=null,resizeDrag=null;
-     const start=(event,resizing)=>{
-       if(!teacher||!event.isPrimary||event.button!==0)return;
-       if(!resizing&&event.target.closest('button'))return;
-       event.preventDefault();event.stopPropagation();
-       const handle=event.currentTarget;
-       try{handle.setPointerCapture(event.pointerId);}catch(_){ }
-       // The window and its handlers survive renderPins(). Start from the latest saved
-       // geometry, not the box captured when this window was first created.
-       const original=activity.videoBox?{...activity.videoBox}:initialVideoBox(activity);
-       const rect=slot.getBoundingClientRect();
-       const state={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,moved:false,original,current:{...original},rect};
-       if(resizing)resizeDrag=state;else drag=state;
-     };
-     const move=(event,resizing)=>{
-       const state=resizing?resizeDrag:drag;
-       if(!state||state.pointerId!==event.pointerId)return;
-       event.preventDefault();event.stopPropagation();
-       const dx=(event.clientX-state.startX)/state.rect.width*100;
-       const dy=(event.clientY-state.startY)/state.rect.height*100;
-       if(!state.moved&&Math.hypot(dx,dy)<0.25)return;
-       state.moved=true;
-       if(resizing){
-         state.current.width=clampPercent(state.original.width+dx,35,100-state.original.x);
-         state.current.height=clampPercent(state.original.height+dy,22,100-state.original.y);
-       }else{
-         state.current.x=clampPercent(state.original.x+dx,0,100-state.original.width);
-         state.current.y=clampPercent(state.original.y+dy,0,100-state.original.height);
-       }
-       Object.assign(windowBox.style,{left:state.current.x+'%',top:state.current.y+'%',width:state.current.width+'%',height:state.current.height+'%'});
-     };
-     const finish=(event,resizing,cancelled=false)=>{
-       const state=resizing?resizeDrag:drag;
-       if(!state||state.pointerId!==event.pointerId)return;
-       event.preventDefault();event.stopPropagation();
-       if(resizing)resizeDrag=null;else drag=null;
-       if(!state.moved)return;
-       if(cancelled){renderPins();return;}
-       const previous=activity.videoBox?{...activity.videoBox}:initialVideoBox(activity);
-       activity.videoBox={...state.current};
-       if(!save()){
-         activity.videoBox=previous;status('تعذّر حفظ موضع أو حجم نافذة الفيديو.');
-       }else status(resizing?'تم حفظ حجم نافذة الفيديو.':'تم حفظ موضع نافذة الفيديو.');
-       renderPins();
-     };
-     bar.addEventListener('pointerdown',event=>start(event,false));
-     bar.addEventListener('pointermove',event=>move(event,false));
-     bar.addEventListener('pointerup',event=>finish(event,false));
-     bar.addEventListener('pointercancel',event=>finish(event,false,true));
-     const handle=document.createElement('span');handle.className='rf-video-resize';handle.setAttribute('role','button');handle.setAttribute('aria-label','تغيير حجم نافذة الفيديو');
-     handle.addEventListener('pointerdown',event=>start(event,true));
-     handle.addEventListener('pointermove',event=>move(event,true));
-     handle.addEventListener('pointerup',event=>finish(event,true));
-     handle.addEventListener('pointercancel',event=>finish(event,true,true));
-     windowBox.appendChild(handle);
-   }
+   let drag=null,resizeDrag=null;
+   const start=(event,resizing)=>{
+     if(!teacher||!event.isPrimary||event.button!==0)return;
+     if(!resizing&&event.target.closest('button'))return;
+     event.preventDefault();event.stopPropagation();
+     const handle=event.currentTarget;
+     try{handle.setPointerCapture(event.pointerId);}catch(_){ }
+     // The window and its handlers survive renderPins(). Start from the latest saved
+     // geometry, not the box captured when this window was first created.
+     const original=activity.videoBox?{...activity.videoBox}:initialVideoBox(activity);
+     const rect=slot.getBoundingClientRect();
+     const state={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,moved:false,original,current:{...original},rect};
+     if(resizing)resizeDrag=state;else drag=state;
+   };
+   const move=(event,resizing)=>{
+     const state=resizing?resizeDrag:drag;
+     if(!state||state.pointerId!==event.pointerId)return;
+     event.preventDefault();event.stopPropagation();
+     const dx=(event.clientX-state.startX)/state.rect.width*100;
+     const dy=(event.clientY-state.startY)/state.rect.height*100;
+     if(!state.moved&&Math.hypot(dx,dy)<0.25)return;
+     state.moved=true;
+     if(resizing){
+       state.current.width=clampPercent(state.original.width+dx,35,100-state.original.x);
+       state.current.height=clampPercent(state.original.height+dy,22,100-state.original.y);
+     }else{
+       state.current.x=clampPercent(state.original.x+dx,0,100-state.original.width);
+       state.current.y=clampPercent(state.original.y+dy,0,100-state.original.height);
+     }
+     Object.assign(windowBox.style,{left:state.current.x+'%',top:state.current.y+'%',width:state.current.width+'%',height:state.current.height+'%'});
+   };
+   const finish=(event,resizing,cancelled=false)=>{
+     const state=resizing?resizeDrag:drag;
+     if(!state||state.pointerId!==event.pointerId)return;
+     event.preventDefault();event.stopPropagation();
+     if(resizing)resizeDrag=null;else drag=null;
+     if(!state.moved)return;
+     if(cancelled){renderPins();return;}
+     const previous=activity.videoBox?{...activity.videoBox}:initialVideoBox(activity);
+     activity.videoBox={...state.current};
+     if(!save()){
+       activity.videoBox=previous;status('تعذّر حفظ موضع أو حجم نافذة الفيديو.');
+     }else status(resizing?'تم حفظ حجم نافذة الفيديو.':'تم حفظ موضع نافذة الفيديو.');
+     renderPins();
+   };
+   bar.addEventListener('pointerdown',event=>start(event,false));
+   bar.addEventListener('pointermove',event=>move(event,false));
+   bar.addEventListener('pointerup',event=>finish(event,false));
+   bar.addEventListener('pointercancel',event=>finish(event,false,true));
+   const handle=document.createElement('span');handle.className='rf-video-resize';handle.hidden=!teacher;handle.setAttribute('role','button');handle.setAttribute('aria-label','تغيير حجم نافذة الفيديو');
+   handle.addEventListener('pointerdown',event=>start(event,true));
+   handle.addEventListener('pointermove',event=>move(event,true));
+   handle.addEventListener('pointerup',event=>finish(event,true));
+   handle.addEventListener('pointercancel',event=>finish(event,true,true));
+   windowBox.appendChild(handle);
    slot.appendChild(windowBox);
  }
  function renderPins(){
@@ -1548,7 +1554,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
    $('rf-blanks-points').style.display=saved&&a.type==='fill'?'inline-block':'none';
    $('rf-panel').classList.add('open');
  }
- function edit(a){editing=a;fillForm(a);}
+ function edit(a){if(!teacher)return;editing=a;fillForm(a);}
  $('rf-choice-points').onclick=()=>{
    if(!teacher||!editing||!activities.some(a=>a.id===editing.id))return;
    const options=$('rf-options').value.split('\n').map(option=>option.trim()).filter(Boolean);
