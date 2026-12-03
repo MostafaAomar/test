@@ -7278,12 +7278,21 @@
     {
       "page": 6,
       "exercise": "3",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. Nader — science lab",
+        "2. Majed — computer lab",
+        "3. Maha — classroom",
+        "4. Dana — playground",
+        "5. Lama — library"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u1/ex3.mp3"
+      "note": "Answer key and matching names/places are stated in the Teacher's Guide.",
+      "audio": "audio/grade5/u1/ex3.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        3,
+        25
+      ]
     },
     {
       "page": 6,
@@ -7454,12 +7463,20 @@
     {
       "page": 10,
       "exercise": "5",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. grandparents",
+        "2. aunt and uncle",
+        "3. nephew and niece",
+        "4. cousins",
+        "5. grandchildren"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u2/ex5.mp3"
+      "note": "The listening script gives these five family relationships in this order; the relationship labels are normalized from the script.",
+      "audio": "audio/grade5/u2/ex5.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        4
+      ]
     },
     {
       "page": 10,
@@ -7543,12 +7560,20 @@
     {
       "page": 12,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. b",
+        "2. a",
+        "3. a",
+        "4. b"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u3/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4.",
+      "audio": "audio/grade5/u3/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        5,
+        28
+      ]
     },
     {
       "page": 12,
@@ -7672,22 +7697,39 @@
     {
       "page": 15,
       "exercise": "5",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "fur",
+        "slow",
+        "cake",
+        "happy",
+        "nice"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u4/ex5.mp3"
+      "note": "The listening script states the target words and the answer key confirms fur, slow and cake; the remaining answers are supported by the same script.",
+      "audio": "audio/grade5/u4/ex5.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        6,
+        29
+      ]
     },
     {
       "page": 15,
       "exercise": "6",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "a. Look at the door!",
+        "b. Touch your hair.",
+        "c. Smell a flower.",
+        "d. Draw a circle in the air."
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u4/ex6.mp3"
+      "note": "Commands are given in the listening script; the answer key repeats b-d.",
+      "audio": "audio/grade5/u4/ex6.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        6,
+        30
+      ]
     },
     {
       "page": 16,
@@ -7757,12 +7799,20 @@
     {
       "page": 18,
       "exercise": "3",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "skirt",
+        "trousers",
+        "shorts",
+        "T-shirt"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u5/ex3.mp3"
+      "note": "The listening script lists these clothes; the Activity Book answer key confirms the set.",
+      "audio": "audio/grade5/u5/ex3.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        7,
+        31
+      ]
     },
     {
       "page": 18,
@@ -7809,11 +7859,28 @@
       "page": 19,
       "exercise": "8",
       "answers": {
-        "status": "audio_attached_transcript_required"
+        "needs": [
+          "brown coat",
+          "yellow boots",
+          "blue hat",
+          "blue socks",
+          "red socks",
+          "blue gloves",
+          "blue striped sweater",
+          "dotted green scarf",
+          "green plain trousers"
+        ],
+        "may_need": [
+          "blue umbrella"
+        ]
       },
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u5/ex8.mp3"
+      "note": "The script distinguishes the blue umbrella as something Hani may need, not a definite item.",
+      "audio": "audio/grade5/u5/ex8.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        7
+      ]
     },
     {
       "page": 19,
@@ -7977,12 +8044,20 @@
     {
       "page": 23,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "Salah",
+        "Julie",
+        "Nader",
+        "Samer"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u6/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4; names correspond to the four descriptions in the listening script.",
+      "audio": "audio/grade5/u6/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        8,
+        33
+      ]
     },
     {
       "page": 23,
@@ -7999,12 +8074,21 @@
     {
       "page": 23,
       "exercise": "6",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. healthy",
+        "2. eat the right food",
+        "3. should",
+        "4. be active",
+        "5. sport"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u6/ex6.mp3"
+      "note": "The conversation script and the Activity Book answer key support these five answers.",
+      "audio": "audio/grade5/u6/ex6.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        8,
+        33
+      ]
     },
     {
       "page": 23,
@@ -8100,12 +8184,19 @@
     {
       "page": 26,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
       "answer_type": "fixed",
-      "note": "Corrected to workbook page 26, exercise 4. Audio file is attached; exact answers still require transcription.",
-      "audio": "audio/grade5/u7/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4.",
+      "audio": "audio/grade5/u7/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        35
+      ]
     },
     {
       "page": 26,
@@ -8126,22 +8217,36 @@
     {
       "page": 26,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "T",
+        "F",
+        "F",
+        "T"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u7/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4.",
+      "audio": "audio/grade5/u7/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        35
+      ]
     },
     {
       "page": 27,
       "exercise": "5",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. playing video games",
+        "2. listening to music",
+        "3. swimming",
+        "4. reading books"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u7/ex5.mp3"
+      "note": "The listening script numbers these four activities.",
+      "audio": "audio/grade5/u7/ex5.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        9
+      ]
     },
     {
       "page": 27,
@@ -8245,12 +8350,14 @@
     {
       "page": 29,
       "exercise": "6",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": "television",
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u8/ex6.mp3"
+      "note": "The listening description identifies John Logie Baird's invention as the television.",
+      "audio": "audio/grade5/u8/ex6.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        10
+      ]
     },
     {
       "page": 29,
@@ -8340,22 +8447,41 @@
     {
       "page": 32,
       "exercise": "3",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. Guitar",
+        "2. Harp",
+        "3. Flute",
+        "4. Violin",
+        "5. Drums",
+        "6. Oud",
+        "7. Tambourine",
+        "8. Keyboard"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u9/ex3.mp3"
+      "note": "The listening script and answer key give the instrument order.",
+      "audio": "audio/grade5/u9/ex3.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        11,
+        37
+      ]
     },
     {
       "page": 32,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. c",
+        "2. b",
+        "3. b",
+        "4. a"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u9/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4. The PDF prints the final letter as uppercase A; normalized here to lowercase.",
+      "audio": "audio/grade5/u9/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        37
+      ]
     },
     {
       "page": 32,
@@ -8377,11 +8503,29 @@
       "page": 32,
       "exercise": "7",
       "answers": {
-        "status": "audio_attached_transcript_required"
+        "long_a_sound": [
+          "car",
+          "guitar",
+          "jar",
+          "father",
+          "smart",
+          "star"
+        ],
+        "short_a_sound": [
+          "cat",
+          "hand",
+          "hat",
+          "sat"
+        ]
       },
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u9/ex7.mp3"
+      "note": "The answer key lists the ten words; grouped by the two vowel sounds represented in the pronunciation task.",
+      "audio": "audio/grade5/u9/ex7.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        11,
+        37
+      ]
     },
     {
       "page": 33,
@@ -8470,11 +8614,14 @@
     {
       "page": 35,
       "exercise": "3a",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. b",
+        "2. b",
+        "3. a",
+        "4. b"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
+      "note": "Answers are listed in the listening map from the Teacher's Guide.",
       "audio": "audio/grade5/u10/ex3.mp3"
     },
     {
@@ -8702,22 +8849,38 @@
     {
       "page": 40,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "F",
+        "F",
+        "T",
+        "T"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u11/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4.",
+      "audio": "audio/grade5/u11/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        41
+      ]
     },
     {
       "page": 41,
       "exercise": "5",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "river",
+        "cloud",
+        "trees",
+        "mountain",
+        "butterflies"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u11/ex5.mp3"
+      "note": "The answer key gives the five words in order; the song script supplies the surrounding lines.",
+      "audio": "audio/grade5/u11/ex5.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        14,
+        41
+      ]
     },
     {
       "page": 41,
@@ -8809,11 +8972,20 @@
       "page": 44,
       "exercise": "5",
       "answers": {
-        "status": "audio_attached_transcript_required"
+        "Emma's_job": "cook",
+        "workplace": "a restaurant near their home",
+        "what_she_bakes": [
+          "cakes",
+          "cookies"
+        ]
       },
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u12/ex5.mp3"
+      "note": "The listening script provides these facts. Exact picture/tick selections are not reproduced in the PDF text.",
+      "audio": "audio/grade5/u12/ex5.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        15
+      ]
     },
     {
       "page": 44,
@@ -8904,12 +9076,19 @@
     {
       "page": 46,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "F",
+        "T",
+        "T",
+        "F"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u13/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4.",
+      "audio": "audio/grade5/u13/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        44
+      ]
     },
     {
       "page": 46,
@@ -8922,12 +9101,18 @@
     {
       "page": 47,
       "exercise": "6",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. a flat",
+        "2. a skyscraper",
+        "3. a villa"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u13/ex6.mp3"
+      "note": "The listening script gives the three words in order; the exact visual choices are not included in the PDF text.",
+      "audio": "audio/grade5/u13/ex6.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        16
+      ]
     },
     {
       "page": 47,
@@ -8970,11 +9155,25 @@
       "page": 49,
       "exercise": "3",
       "answers": {
-        "status": "audio_attached_transcript_required"
+        "tennis": [
+          "You play it outside.",
+          "You play with two players.",
+          "You hit the ball over a net."
+        ],
+        "basketball": [
+          "You play it inside.",
+          "You play it in a team.",
+          "You throw the ball through a basket."
+        ]
       },
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u14/ex3.mp3"
+      "note": "The listening script and Activity Book answer-key table identify the correct statements for each game.",
+      "audio": "audio/grade5/u14/ex3.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        17,
+        45
+      ]
     },
     {
       "page": 49,
@@ -9086,12 +9285,21 @@
     {
       "page": 52,
       "exercise": "3b",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. yours",
+        "2. mine",
+        "3. hers",
+        "4. his",
+        "5. mine"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u15/ex3.mp3"
+      "note": "The listening script gives the possessive pronouns; the answer key confirms the sequence.",
+      "audio": "audio/grade5/u15/ex3.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        18,
+        47
+      ]
     },
     {
       "page": 52,
@@ -9316,13 +9524,44 @@
     {
       "page": 57,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required",
-        "sample_pair": "Chop the tomatoes with a knife"
-      },
+      "answers": [
+        [
+          "Chop the cucumber",
+          "with a knife"
+        ],
+        [
+          "Spread the cheese",
+          "on the bread"
+        ],
+        [
+          "Bake the dough",
+          "in the oven"
+        ],
+        [
+          "Put the potatoes",
+          "in the oven"
+        ],
+        [
+          "Put the juice",
+          "in the fridge"
+        ],
+        [
+          "Chop the tomatoes",
+          "with a knife"
+        ],
+        [
+          "Put the salad",
+          "in the fridge"
+        ]
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u16/ex4.mp3"
+      "note": "Pairs follow the Activity Book listening script. The answer key explicitly confirms the listed action-object combinations.",
+      "audio": "audio/grade5/u16/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        19,
+        50
+      ]
     },
     {
       "page": 57,
@@ -9338,12 +9577,20 @@
     {
       "page": 57,
       "exercise": "6",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. Wash the vegetables.",
+        "2. Cut the tomatoes, cucumbers and the lettuce.",
+        "3. Add salt and oil.",
+        "4. Mix the vegetables together."
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u16/ex6.mp3"
+      "note": "The listening script and Activity Book answer key give this recipe sequence.",
+      "audio": "audio/grade5/u16/ex6.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        19,
+        50
+      ]
     },
     {
       "page": 58,
@@ -9417,12 +9664,21 @@
     {
       "page": 60,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "see",
+        "bees",
+        "hive",
+        "stung",
+        "take"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u17/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4; the listening script provides the story context.",
+      "audio": "audio/grade5/u17/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        20,
+        51
+      ]
     },
     {
       "page": 61,
@@ -9551,25 +9807,41 @@
     {
       "page": 64,
       "exercise": "5",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "tickets",
+        "departure hall",
+        "boarding gate",
+        "plane",
+        "seat belt",
+        "airport",
+        "pilot"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u18/ex5.mp3"
+      "note": "The listening script and answer key provide the words in this order.",
+      "audio": "audio/grade5/u18/ex5.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        21,
+        52
+      ]
     },
     {
       "page": 64,
       "exercise": "6",
       "answers": [
-        "someone / somebody",
-        "Everyone / Everybody",
+        "somebody",
+        "everybody",
         "anyone",
         "nothing",
         "somewhere"
       ],
       "answer_type": "fixed",
-      "note": "In Q1 and Q2 the paired words are synonyms, so both options in the brackets are grammatically possible; the written answer key lists both."
+      "note": "The listening script and Activity Book answer key give these five choices.",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        21,
+        52
+      ]
     },
     {
       "page": 64,
@@ -9624,22 +9896,36 @@
     {
       "page": 66,
       "exercise": "3",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. c",
+        "2. b",
+        "3. a"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u19/ex3.mp3"
+      "note": "Activity Book answer key, Exercise 3.",
+      "audio": "audio/grade5/u19/ex3.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        22,
+        55
+      ]
     },
     {
       "page": 66,
       "exercise": "4",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "1. b",
+        "2. c",
+        "3. a"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u19/ex4.mp3"
+      "note": "Activity Book answer key, Exercise 4.",
+      "audio": "audio/grade5/u19/ex4.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        22,
+        55
+      ]
     },
     {
       "page": 66,
@@ -9720,12 +10006,18 @@
     {
       "page": 69,
       "exercise": "3",
-      "answers": {
-        "status": "audio_attached_transcript_required"
-      },
+      "answers": [
+        "Paul — Lebanon — Al Rawsheh Rock",
+        "Randala — London — Big Ben",
+        "Alice — Egypt — the Pyramids"
+      ],
       "answer_type": "fixed",
-      "note": "Audio file is attached and playable. Exact listening answers have not been verified from a transcript.",
-      "audio": "audio/grade5/u20/ex3.mp3"
+      "note": "Answers are taken directly from the Activity Book listening dialogue.",
+      "audio": "audio/grade5/u20/ex3.mp3",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        23
+      ]
     },
     {
       "page": 69,
@@ -9886,6 +10178,22 @@
         "My grandmother baked delicious cookies yesterday."
       ],
       "answer_type": "fixed"
+    },
+    {
+      "page": 69,
+      "exercise": "4",
+      "answers": [
+        "Kate — London — Big Ben and parks",
+        "Victor — France — the Eiffel Tower",
+        "The teacher — Tartous, Syria — Arwad Island"
+      ],
+      "answer_type": "fixed",
+      "source": "TEACHER'S GUIDE 5(1).pdf",
+      "source_pdf_pages": [
+        23,
+        57
+      ],
+      "note": "The listening script gives the destinations; the answer key confirms the listed place details."
     }
   ],
   "notes": [

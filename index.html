@@ -1839,7 +1839,37 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
    if(!confirm('سيتم حذف كل الأنشطة والرسومات في هذا الكتاب. هل تريد المتابعة؟'))return;
    clearAllContent(false);
  };
- $('rf-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());const incoming=d.activities||d; if(!Array.isArray(incoming))throw 0; const existingVideos=activities.filter(a=>a&&a.type==='video'); const incomingIds=new Set(incoming.map(a=>a&&a.id).filter(Boolean)); const retainedVideos=existingVideos.filter(a=>!incomingIds.has(a.id)); activities=incoming.concat(retainedVideos); save();renderPins();}catch(_){status('ملف الأنشطة غير صالح');}};
+ function solutionText(value){
+   if(Array.isArray(value))return value.map(solutionText).filter(Boolean).join('\n');
+   if(value&&typeof value==='object')return Object.entries(value).filter(([key])=>key!=='status').map(([key,item])=>{const text=solutionText(item);return text?key+': '+text:'';}).filter(Boolean).join('\n');
+   return value==null?'':String(value);
+ }
+ function addListenSolutions(incoming,answerKey){
+   if(!Array.isArray(answerKey))return incoming;
+   return incoming.map(activity=>{
+     if(!activity||activity.type!=='listen'||activity.solution)return activity;
+     const byAudio=answerKey.filter(entry=>entry.audio&&activity.audio&&entry.audio===activity.audio);
+     const byExercise=answerKey.filter(entry=>entry.page===activity.page&&
+       (String(entry.exercise)===String(activity.bookExercise)||String(entry.exercise)===String(activity.audioExercise)));
+     const matches=byAudio.concat(byExercise.filter(entry=>!byAudio.includes(entry)));
+     const answer=matches.find(entry=>solutionText(entry.answers));
+     if(!answer)return activity;
+     return {...activity,solution:solutionText(answer.answers)};
+   });
+ }
+ $('rf-file').onchange=async e=>{
+   const file=e.target.files[0];if(!file)return;
+   try{
+     const data=JSON.parse(await file.text());
+     const incoming=data.activities||data;
+     if(!Array.isArray(incoming))throw new Error('Invalid activities');
+     const activitiesWithSolutions=addListenSolutions(incoming,data.answerKey);
+     const existingVideos=activities.filter(a=>a&&a.type==='video');
+     const incomingIds=new Set(activitiesWithSolutions.map(a=>a&&a.id).filter(Boolean));
+     const retainedVideos=existingVideos.filter(a=>!incomingIds.has(a.id));
+     activities=activitiesWithSolutions.concat(retainedVideos);save();renderPins();
+   }catch(_){status('ملف الأنشطة غير صالح');}
+ };
  renderPins();
 })();
 </script>
