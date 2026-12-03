@@ -1,0 +1,377 @@
+{
+  "book": "Emar English Series Workbook 5",
+  "audioCount": 33,
+  "extraAudio": [
+    {
+      "file": "audio/grade5/u1/emar5a.mp3",
+      "bytes": 170298,
+      "purpose": "Unmatched short extra track supplied in the archive; not assigned to a workbook exercise."
+    }
+  ],
+  "tracks": [
+    {
+      "unit": 1,
+      "exercise": "3",
+      "page": 6,
+      "bookExercise": "3",
+      "title": "Listen and match: Where are they?",
+      "task": "Match Nader, Majed, Maha, Dana and Lama to the correct school places.",
+      "file": "audio/grade5/u1/ex3.mp3",
+      "bytes": 1099997,
+      "sha256": "a4e1268f27c48c537edadd66b9237a2c2c52fb1bca78a13f05c327b3a400e228"
+    },
+    {
+      "unit": 2,
+      "exercise": "5",
+      "page": 10,
+      "bookExercise": "5",
+      "title": "Listen, think and number",
+      "task": "Number the family relationship words in the order heard.",
+      "file": "audio/grade5/u2/ex5.mp3",
+      "bytes": 1047766,
+      "sha256": "1bcc11c0bebd6f22bea4007fe74a33945438a5dc5996a0560b296333baf2eae1"
+    },
+    {
+      "unit": 3,
+      "exercise": "4",
+      "page": 12,
+      "bookExercise": "4",
+      "title": "Listen and choose",
+      "task": "Choose the correct sentence in each of the four pairs.",
+      "file": "audio/grade5/u3/ex4.mp3",
+      "bytes": 948408,
+      "sha256": "ae9c04e9971297ae9b7e4703862a80a05e2218cf04d9f792990f056410e748be"
+    },
+    {
+      "unit": 4,
+      "exercise": "5",
+      "page": 15,
+      "bookExercise": "5",
+      "title": "Listen and choose the right word",
+      "task": "Choose the word heard in each sentence.",
+      "file": "audio/grade5/u4/ex5.mp3",
+      "bytes": 1043110,
+      "sha256": "140b940d65a5bae78a39eb645d407adde68288f1e384fb0c413222c5b854571d"
+    },
+    {
+      "unit": 4,
+      "exercise": "6",
+      "page": 15,
+      "bookExercise": "6",
+      "title": "Listen and act",
+      "task": "Listen to the instruction and act.",
+      "file": "audio/grade5/u4/ex6.mp3",
+      "bytes": 807108,
+      "sha256": "ac0ada5f746b3f0b2d25375ee913a06a9a13ecdbe5d350fa9d18c7b00f0f170d"
+    },
+    {
+      "unit": 5,
+      "exercise": "3",
+      "page": 18,
+      "bookExercise": "3",
+      "title": "Listen and draw on the clothes line",
+      "task": "Draw the clothes in the correct places on the clothes line.",
+      "file": "audio/grade5/u5/ex3.mp3",
+      "bytes": 595696,
+      "sha256": "fbfaadca74a9f96caf87a59b8af849020f945197ec6deee2600c5a9d71e2ea4a"
+    },
+    {
+      "unit": 5,
+      "exercise": "8",
+      "page": 19,
+      "bookExercise": "8",
+      "title": "Listen, tick and colour",
+      "task": "Tick and colour the clothes Hani needs to put in his suitcase.",
+      "file": "audio/grade5/u5/ex8.mp3",
+      "bytes": 1100252,
+      "sha256": "01d71a41bd7609a0c50dad522b4db87c9d6c30a29cb7c19ddeee843ec801c7fd"
+    },
+    {
+      "unit": 6,
+      "exercise": "4",
+      "page": 23,
+      "bookExercise": "4",
+      "title": "Listen and write Who's who?",
+      "task": "Identify who is speaking / being described and write the names.",
+      "file": "audio/grade5/u6/ex4.mp3",
+      "bytes": 1010910,
+      "sha256": "75d4a631944b4d5e6277392620fb6b765bd07076dbd16a8ff0578bf274a6f77e"
+    },
+    {
+      "unit": 6,
+      "exercise": "6",
+      "page": 23,
+      "bookExercise": "6",
+      "title": "Listen to the conversation and check your answers",
+      "task": "Listen to the conversation and check the answers from the preceding task.",
+      "file": "audio/grade5/u6/ex6.mp3",
+      "bytes": 1016544,
+      "sha256": "c8d7e586f8906bd812c4b9796227e75cf4a6b5b241485eb68ac68d4b4fa4833b"
+    },
+    {
+      "unit": 7,
+      "exercise": "4",
+      "page": 26,
+      "bookExercise": "4",
+      "title": "Listen and write true or false",
+      "task": "Write T or F for each statement.",
+      "file": "audio/grade5/u7/ex4.mp3",
+      "bytes": 1154303,
+      "sha256": "6d33682cf63e263a0919acaf77a2e9b0cc07863b605eaa80e729215beed607f6"
+    },
+    {
+      "unit": 7,
+      "exercise": "5",
+      "page": 27,
+      "bookExercise": "5",
+      "title": "Listen and number",
+      "task": "Number the pictures or items in the order heard.",
+      "file": "audio/grade5/u7/ex5.mp3",
+      "bytes": 760549,
+      "sha256": "0efb833e737d22668996396cf7102a605bce4374b26a46d9be28cdf744aed735"
+    },
+    {
+      "unit": 8,
+      "exercise": "6",
+      "page": 29,
+      "bookExercise": "6",
+      "title": "Listen and tick the invention",
+      "task": "Tick the invention that is mentioned.",
+      "file": "audio/grade5/u8/ex6.mp3",
+      "bytes": 799172,
+      "sha256": "3335d75f4f749b679260c075aa94028b68c6cd90231584b3af3cabf1150acb6f"
+    },
+    {
+      "unit": 9,
+      "exercise": "3",
+      "page": 32,
+      "bookExercise": "3",
+      "title": "Listen and number",
+      "task": "Number the musical instruments in the order heard.",
+      "file": "audio/grade5/u9/ex3.mp3",
+      "bytes": 2386619,
+      "sha256": "cca39270f4d33b158ddc76cc664dcf6fb07a58ce12dd66371f68a2c2ab52b5fc"
+    },
+    {
+      "unit": 9,
+      "exercise": "4",
+      "page": 32,
+      "bookExercise": "4",
+      "title": "Listen and choose",
+      "task": "Choose the correct answer for each listening question.",
+      "file": "audio/grade5/u9/ex4.mp3",
+      "bytes": 881715,
+      "sha256": "6489d8b6bfe5e82c34928b6c48a58c823718fdb9cf4ba02953135fcaad453673"
+    },
+    {
+      "unit": 9,
+      "exercise": "7",
+      "page": 32,
+      "bookExercise": "7",
+      "title": "Listen and classify",
+      "task": "Classify the sounds/words in the correct groups.",
+      "file": "audio/grade5/u9/ex7.mp3",
+      "bytes": 836017,
+      "sha256": "f7c821362abd567ca0cb405d9219c20ca5ab0837c747d9e2e1b86a8bfa1e0b82"
+    },
+    {
+      "unit": 10,
+      "exercise": "3",
+      "page": 35,
+      "bookExercise": "3a",
+      "title": "Listen and choose the speaker",
+      "task": "Choose whether Lily, Dan or Rita says each statement.",
+      "file": "audio/grade5/u10/ex3.mp3",
+      "bytes": 1418999,
+      "sha256": "fd544aee3fa1ec1007d0503aa9f8ffd55fb2cee2d2b6c1af4f45afa07ba43003"
+    },
+    {
+      "unit": 11,
+      "exercise": "4",
+      "page": 40,
+      "bookExercise": "4",
+      "title": "Listen and write true or false",
+      "task": "Write T or F for each statement.",
+      "file": "audio/grade5/u11/ex4.mp3",
+      "bytes": 975341,
+      "sha256": "7ebae62eec65f72116c44506cde1457d9edcae117c6e45e8e498676a4ce634dc"
+    },
+    {
+      "unit": 11,
+      "exercise": "5",
+      "page": 41,
+      "bookExercise": "5",
+      "title": "Listen and fill in the spaces",
+      "task": "Complete the spaces using mountain, trees, river, butterflies and cloud.",
+      "file": "audio/grade5/u11/ex5.mp3",
+      "bytes": 1236383,
+      "sha256": "e815e66f55e5c48fea22d9a2960d9ce4802db91c8797127f0e0f1966958d1d2c"
+    },
+    {
+      "unit": 12,
+      "exercise": "5",
+      "page": 44,
+      "bookExercise": "5",
+      "title": "Listen and tick",
+      "task": "Listen to the description of Emma the cook and tick the matching information.",
+      "file": "audio/grade5/u12/ex5.mp3",
+      "bytes": 1008069,
+      "sha256": "2586cc417214a6f63b8092cd9151097dbb7a47d5c18dfc62bcfd05a208def502"
+    },
+    {
+      "unit": 13,
+      "exercise": "4",
+      "page": 46,
+      "bookExercise": "4",
+      "title": "Listen to the text and write true or false",
+      "task": "Write T or F for the statements about the text.",
+      "file": "audio/grade5/u13/ex4.mp3",
+      "bytes": 1001985,
+      "sha256": "fce4ab6fb5a8a6a51b495ef22028e5a67c00c26a3a5b769965306b2902b557d0"
+    },
+    {
+      "unit": 13,
+      "exercise": "6",
+      "page": 47,
+      "bookExercise": "6",
+      "title": "Listen and circle",
+      "task": "Circle the correct answer in each item.",
+      "file": "audio/grade5/u13/ex6.mp3",
+      "bytes": 616995,
+      "sha256": "fac526e19713478de1d32fa97eb15e941ab5ecd9a8f990c86c73fc9f9d965d30"
+    },
+    {
+      "unit": 14,
+      "exercise": "3",
+      "page": 49,
+      "bookExercise": "3",
+      "title": "Listen and tick the correct sentence about the games",
+      "task": "Tick the correct sentence for Tennis and Basketball.",
+      "file": "audio/grade5/u14/ex3.mp3",
+      "bytes": 1001535,
+      "sha256": "64dff3e062bc9c784cf3515c3104821075ee469431a2c9cf82f0e5eb14811997"
+    },
+    {
+      "unit": 15,
+      "exercise": "3",
+      "page": 52,
+      "bookExercise": "3b",
+      "title": "Listen and check",
+      "task": "Listen and check the answers from exercise 3a.",
+      "file": "audio/grade5/u15/ex3.mp3",
+      "bytes": 1545079,
+      "sha256": "333396ad33a8d9bc45e64f3da17398cce964fa26b253acb8ab0cd062598a6a9d"
+    },
+    {
+      "unit": 16,
+      "exercise": "4",
+      "page": 57,
+      "bookExercise": "4",
+      "title": "Listen and match",
+      "task": "Match the food-preparation actions with their objects/places.",
+      "file": "audio/grade5/u16/ex4.mp3",
+      "bytes": 1408823,
+      "sha256": "3bd3392af49b90bcf65f3c532662f5e0eca9fd55a5e166b24da6cc556de56d0d"
+    },
+    {
+      "unit": 16,
+      "exercise": "6",
+      "page": 57,
+      "bookExercise": "6",
+      "title": "Listen and put the sentences in the correct order",
+      "task": "Put the recipe sentences in the order heard.",
+      "file": "audio/grade5/u16/ex6.mp3",
+      "bytes": 891121,
+      "sha256": "0a3fefe4711d19b70807506a8645eea1bbbbc0ed96882739ffb58348f3b64a96"
+    },
+    {
+      "unit": 17,
+      "exercise": "4",
+      "page": 60,
+      "bookExercise": "4",
+      "title": "Listen and underline the correct word you hear",
+      "task": "Underline the correct word in each pair.",
+      "file": "audio/grade5/u17/ex4.mp3",
+      "bytes": 1140205,
+      "sha256": "6bdca7ec9f91fcf671e2e6cb03e3c528a2585b67b1b550bc3ca70ed55c6d0595"
+    },
+    {
+      "unit": 18,
+      "exercise": "5",
+      "page": 64,
+      "bookExercise": "5",
+      "title": "Listen and underline the words you hear",
+      "task": "Underline the words you hear from the word list.",
+      "file": "audio/grade5/u18/ex5.mp3",
+      "bytes": 853332,
+      "sha256": "2b7529401f61e41f03e657401905ba756a57381129ca540ed93e1b21e0e96de2"
+    },
+    {
+      "unit": 18,
+      "exercise": "6",
+      "page": 64,
+      "bookExercise": "6",
+      "title": "Listen and choose the correct word",
+      "task": "Choose the correct word in each sentence.",
+      "file": "audio/grade5/u18/ex6.mp3",
+      "bytes": 872112,
+      "sha256": "e4fe5695f7dc0b66921110b56578013860f37be7fdbd468e874f5614eca88e6a"
+    },
+    {
+      "unit": 19,
+      "exercise": "3",
+      "page": 66,
+      "bookExercise": "3",
+      "title": "Listen and choose",
+      "task": "Choose the correct answers about festivals.",
+      "file": "audio/grade5/u19/ex3.mp3",
+      "bytes": 1279199,
+      "sha256": "07d21e09beff44ad027aaa7c67b054b369d103d0b3a651cce1d2ea80e454e7d9"
+    },
+    {
+      "unit": 19,
+      "exercise": "4",
+      "page": 66,
+      "bookExercise": "4",
+      "title": "Listen again and match",
+      "task": "Match the festival sentence beginnings and endings.",
+      "file": "audio/grade5/u19/ex4.mp3",
+      "bytes": 1288589,
+      "sha256": "a4109d0c7b2beac48847c83850c5e8e77603f82e1b10523517865ea2e0ddfd96"
+    },
+    {
+      "unit": 19,
+      "exercise": "9",
+      "page": 67,
+      "bookExercise": "9",
+      "title": "Listen and classify",
+      "task": "Classify the words in the correct groups.",
+      "file": "audio/grade5/u19/ex9.mp3",
+      "bytes": 906103,
+      "sha256": "51431e13e56a5fc5968ee08f2de6591b4bd2c0a82369eb679194dcce913cb69a"
+    },
+    {
+      "unit": 20,
+      "exercise": "3",
+      "page": 69,
+      "bookExercise": "3",
+      "title": "Listen and match",
+      "task": "Match the statements / speakers to the correct places or information.",
+      "file": "audio/grade5/u20/ex3.mp3",
+      "bytes": 960633,
+      "sha256": "801f3dbc7e41fa6f97108ef0877668fd9095ff862860c3831fc4f01503822553"
+    },
+    {
+      "unit": 20,
+      "exercise": "4",
+      "page": 69,
+      "bookExercise": "4a",
+      "title": "Listen and choose",
+      "task": "Choose the correct word in each sentence.",
+      "file": "audio/grade5/u20/ex4.mp3",
+      "bytes": 1062671,
+      "sha256": "1e5b5371ec41ff5509f35138e9bb25846c5edd90add4b4621061b2555f02d899"
+    }
+  ],
+  "answerStatus": "Audio attached. Listening exercise answers are not yet solved/verified because no transcript or ASR transcript was available."
+}
