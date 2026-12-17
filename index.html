@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6cdf'/%3E%3Cpath d='M14 18h16a6 6 0 0 1 6 6v26a6 6 0 0 0-6-6H14zM50 18H34a6 6 0 0 0-6 6v26a6 6 0 0 1 6-6h16z' fill='%23fff'/%3E%3C/svg%3E">
-<title>Emar English Series - Grade 1 Pupil's Book</title>
+<title>Emar English Series - Mobile First v9</title>
 <style>
   :root {
     --paper: #fbf8f1;
@@ -447,6 +447,66 @@ body:not(.rf-teacher) .rf-video-quick-edit {
 .rf-video-quick-edit{width:auto!important;height:auto!important;min-height:30px;padding:6px 9px!important;border:1px solid #fff!important;border-radius:8px!important;background:#fff!important;color:#182849!important;font:700 11px/1.2 system-ui,sans-serif!important;box-shadow:0 2px 6px rgba(0,0,0,.25)!important}
 @media(max-width:760px){#rf-toolbar button{padding:7px 10px;font-size:12px}.rf-video-bar{min-height:27px;padding:3px 6px;font-size:11px}.rf-video-edit{min-height:22px;padding:3px 6px!important;font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.rf-video-window{scroll-behavior:auto}}
+
+.rf-teacher-preview{z-index:20!important;}
+.rf-match-point.selected{z-index:3;box-shadow:0 0 0 4px rgba(22,116,209,.22),0 1px 4px rgba(0,0,0,.35)!important;}
+@media (max-width:700px){
+  #rf-dock.collapsed{top:calc(max(8px,env(safe-area-inset-top)) + 46px);bottom:auto;height:38px;justify-content:flex-start;}
+}
+/* Student controls must use the exact same saved page coordinates as teacher mode.
+   Do not auto-reflow action rows: it makes buttons drift away from their printed
+   exercise anchors on phones and after zooming. All overlays scale with the book. */
+#rf-viewer .rf-student-player{position:absolute;z-index:23;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(75%,340px);border-radius:10px;overflow:hidden;background:#10172c;box-shadow:0 8px 24px #0008;direction:rtl}
+#rf-viewer .rf-student-player.expanded{width:min(calc(100% - 20px),820px)}
+.rf-student-player .rf-video-bar{padding:6px;gap:6px}
+.rf-student-player .rf-video-title{flex:1}
+.rf-student-player .rf-student-size{width:auto;height:30px;padding:0 10px;border-radius:6px;background:#fff;font-size:12px}
+.rf-student-player .rf-video-frame{aspect-ratio:16/9;min-height:min(200px,55vh);max-height:65vh}
+.rf-student-player.expanded .rf-video-frame{min-height:min(255px,60vh)}
+.rf-student-player .rf-video-frame iframe,.rf-student-player .rf-video-missing{position:absolute;inset:0}
+/* All activity overlays use a page-width scale in BOTH teacher and student modes.
+   Their saved x/y anchors remain untouched, and the page zoom scales them as a unit. */
+.rf-ex-row{transform:translate(0,-50%) scale(var(--rf-ui-scale,1))!important}
+:is(.rf-choice-question,.rf-choice-answer,.rf-match-point){transform:translate(-50%,-50%) scale(var(--rf-ui-scale,1))!important}
+@media(max-width:700px){body:not(.rf-teacher) .rf-match-point{width:10px!important;height:10px!important;animation:none}body:not(.rf-teacher) .rf-match-point::before{inset:-2px}}
+/* ---------- phone-first student controls (desktop remains unchanged) ---------- */
+@media (max-width:700px){
+  #rf-viewer .stage{box-shadow:0 8px 24px rgba(0,0,0,.42)}
+  #rf-close{width:38px;height:38px;right:max(7px,env(safe-area-inset-right));}
+  #rf-dock{right:max(5px,env(safe-area-inset-right));width:42px;top:calc(max(8px,env(safe-area-inset-top)) + 48px);bottom:8px;}
+  #rf-dock-toggle{width:36px!important;height:36px!important;}
+  #rf-dock-panel{max-height:calc(100% - 40px);padding:3px;gap:1px;}
+  #rf-dock .dk{width:36px;height:39px;min-height:39px;font-size:10px;}
+  #rf-dock .dk svg{width:19px;height:19px;}
+
+  .rf-ex-row{gap:3px;max-width:76%;}
+  .rf-teacher-preview{z-index:20!important;}
+  .rf-teacher-preview .rf-pin{cursor:move;touch-action:none;}
+  .rf-ex-row{gap:2px;max-width:48%;}
+  .rf-ex-row .rf-pin{min-height:18px;padding:2px 5px!important;border-width:1px!important;border-radius:10px!important;font-size:clamp(9px,2.7vw,10px)!important;line-height:1.05!important;letter-spacing:0!important;box-shadow:0 1px 3px rgba(20,40,100,.22)!important;white-space:nowrap;}
+  .rf-ex-row .rf-retry{min-width:16px;min-height:16px;padding:1px 3px!important;border-width:1px!important;font-size:9px!important;line-height:1!important;box-shadow:0 1px 2px rgba(0,0,0,.14)!important;}
+  .rf-choice-question,.rf-choice-answer{min-height:19px!important;padding:2px 6px!important;border-width:1px!important;border-radius:10px!important;font-size:clamp(10px,3.4vw,12px)!important;line-height:1.1!important;box-shadow:0 1px 3px rgba(0,0,0,.2)!important;}
+  .rf-choice-question{min-width:18px!important;}
+  .rf-choice-answer{max-width:44%!important;}
+  .rf-blank-input,.rf-answer-input{font-size:calc(clamp(10px,3.5vw,13px) * var(--rf-ui-scale,1))!important;line-height:1.1!important;padding:0 2px!important;border-bottom-width:2px!important;border-radius:3px 3px 0 0!important;}
+  .rf-plain-prompt{font-size:calc(clamp(10px,3.4vw,12px) * var(--rf-ui-scale,1))!important;line-height:1.2!important;}
+  .rf-match-point{width:15px!important;height:15px!important;border-width:1.5px!important;box-shadow:0 1px 4px rgba(0,0,0,.32)!important;}
+  .rf-match-point::before{content:"";position:absolute;inset:-9px;border-radius:50%;}
+  .rf-match-point.selected{z-index:3;box-shadow:0 0 0 4px rgba(22,116,209,.22),0 1px 4px rgba(0,0,0,.35)!important;}
+  .rf-match-line{stroke-width:1.8!important;filter:none!important;}
+  .rf-video-bar{min-height:28px;padding:3px 6px;font-size:11px;}
+  .rf-video-hide{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;font-size:19px!important;}
+  .rf-video-edit{min-height:23px;padding:3px 6px!important;font-size:10px!important;}
+  .rf-video-resize{width:18px;height:18px;}
+  .rf-status{font-size:12px;}
+}
+@media (max-width:380px){
+  #rf-dock{width:38px;right:3px;}
+  #rf-dock .dk{width:33px;height:36px;min-height:36px;}
+  #rf-dock .dk svg{width:17px;height:17px;}
+  .rf-ex-row{gap:2px;max-width:78%;}
+}
+
 </style>
 <div id="rf-panel"><div id="rf-box">
   <h2 id="rf-heading">إعداد النشاط</h2>
@@ -478,7 +538,7 @@ body:not(.rf-teacher) .rf-video-quick-edit {
   
   <div class="rf-actions"><button class="rf-save" id="rf-save">حفظ النشاط</button><button class="rf-cancel" id="rf-cancel">إلغاء</button><button class="rf-delete" id="rf-delete">حذف</button></div>
 </div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <script>
 (function(){
  const $=id=>document.getElementById(id), KEY='rafeeq.flipbook.activities.v1';
@@ -500,6 +560,8 @@ body:not(.rf-teacher) .rf-video-quick-edit {
      }else return null;
      if(!/^[A-Za-z0-9_-]{11}$/.test(id))return null;
      const params=new URLSearchParams({rel:'0',playsinline:'1',enablejsapi:'1'});
+     const start=url.searchParams.get('start')||url.searchParams.get('t')||'';
+     if(/^\d+s?$/.test(start))params.set('start',parseInt(start,10));
      if(window.location.origin&&window.location.origin!=='null')params.set('origin',window.location.origin);
      return 'https://www.youtube.com/embed/'+id+'?'+params.toString();
    }catch(_){return null;}
@@ -508,7 +570,20 @@ body:not(.rf-teacher) .rf-video-quick-edit {
  function initialVideoBox(activity){
    const centerX=Number.isFinite(+activity.x)?+activity.x:50;
    const centerY=Number.isFinite(+activity.y)?+activity.y:50;
-   return{x:clampPercent(centerX-45,0,10),y:clampPercent(centerY-20,0,60),width:90,height:40};
+   return{x:clampPercent(centerX-31,0,38),y:clampPercent(centerY-14,0,72),width:62,height:28};
+ }
+ // Video geometry is stored only in page-local percentages. Never recalculate it
+ // from screen pixels: the phone and desktop can have different zoom and viewport sizes.
+ function savedVideoBox(activity){
+   const raw=activity&&activity.videoBox;
+   const box=raw&&typeof raw==='object'?raw:initialVideoBox(activity||{});
+   const width=clampPercent(Number(box.width)||62,20,100);
+   const height=clampPercent(Number(box.height)||28,15,100);
+   return {
+     x:clampPercent(Number(box.x)||0,0,100-width),
+     y:clampPercent(Number(box.y)||0,0,100-height),
+     width,height
+   };
  }
 const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.1 2.9a2.2 2.2 0 0 1 3.1 0l3 3a2.2 2.2 0 0 1 0 3.1L12.6 18.8H19v2H7.5L2.9 16.2a2.2 2.2 0 0 1 0-3.1zM6.3 16.9l3.6 3.6 1.9-1.9-3.6-3.6z"/></svg>';
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(activities));return true;}catch(e){status('تعذر الحفظ: حجم البيانات كبير.');return false;}};
@@ -800,14 +875,15 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
  }
  function addChoiceOverlay(slot,activity){
    const overlay=document.createElement('div');overlay.className='rf-choice-layer';overlay.dataset.activity=activity.id;
-   const question=document.createElement('button');question.type='button';question.className='rf-choice-question';question.textContent='1';question.setAttribute('aria-label','السؤال رقم 1');question.style.left=activity.x+'%';question.style.top=activity.y+'%';question.style.pointerEvents='auto';
+   const autoQuestionX=!activity.choicePositionSaved&&Number(activity.x)>55?97.5:clampPercent(Number(activity.x)||0,0,100);
+   const question=document.createElement('button');question.type='button';question.className='rf-choice-question';question.textContent='1';question.setAttribute('aria-label','السؤال رقم 1');question.title='اضغط لسماع السؤال، واضغط بعد الإجابة لمسحها';question.style.left=autoQuestionX+'%';question.style.top=activity.y+'%';question.style.pointerEvents='auto';
    if(teacher){
      let drag=null;
      question.addEventListener('pointerdown',event=>{
        if(!event.isPrimary||event.button!==0)return;
        event.preventDefault();event.stopPropagation();question.setPointerCapture(event.pointerId);
        const slotR=slot.getBoundingClientRect(),btnR=question.getBoundingClientRect();
-       drag={pointerId:event.pointerId,moved:false,original:{x:activity.x,y:activity.y},current:{x:activity.x,y:activity.y},rect:slotR,
+       drag={pointerId:event.pointerId,moved:false,original:{x:autoQuestionX,y:activity.y},current:{x:autoQuestionX,y:activity.y},rect:slotR,
              offsetX:(event.clientX-btnR.left)/slotR.width*100,offsetY:(event.clientY-btnR.top)/slotR.height*100};
      });
      question.addEventListener('pointermove',event=>{
@@ -827,14 +903,21 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
        const current=drag;drag=null;
        if(!current.moved){edit(activity);return;}
        if(event.clientX<current.rect.left||event.clientX>current.rect.right||event.clientY<current.rect.top||event.clientY>current.rect.bottom){renderPins();status('أفلت زر السؤال داخل صفحة النشاط.');return;}
-       activity.x=current.current.x;activity.y=current.current.y;
+       activity.x=current.current.x;activity.y=current.current.y;activity.choicePositionSaved=true;
        if(!save()){activity.x=current.original.x;activity.y=current.original.y;status('تعذّر حفظ موضع زر السؤال.');}
        else status('تم حفظ موضع زر السؤال.');
        renderPins();
      });
      question.addEventListener('pointercancel',()=>renderPins());
-   }else{studentRow(slot,activity,'☑ اختيار',()=>speakPrompt(activity),()=>clearAnswer(activity));}
-   if(teacher)overlay.appendChild(question);
+   }else{
+     question.addEventListener('click',event=>{
+       event.stopPropagation();
+       const answer=choiceAnswers[activity.id];
+       if(answer&&answer.selected!==undefined)clearAnswer(activity);
+       else speakPrompt(activity);
+     });
+   }
+   // The activity action row is rendered by renderPins() in teacher mode using studentRow geometry.
    const points=choicePlacement&&choicePlacement.activity.id===activity.id?choicePlacement.points:(activity.choicePoints||[]);
    const answers=choiceAnswers[activity.id]||{};
    (activity.options||[]).forEach((text,index)=>{
@@ -988,20 +1071,96 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
    else if(a.type==='match'){delete matchAnswers[a.id];saveMatchAnswers();}
    renderPins();
  }
- function studentRow(slot,a,label,onMain,onRetry){
-   const row=document.createElement('div');row.className='rf-ex-row';
-   row.style.left=clampPct(a.x,0,96)+'%';row.style.top=clampPct(a.y,0,97)+'%';
-   const main=document.createElement('button');main.type='button';main.className='rf-pin';main.textContent=label;
-   main.onclick=e=>{e.stopPropagation();onMain();};
-   row.appendChild(main);
-   // Keep the teacher's MP3 as a separate control from text-to-speech.
-   if(a&&a.audio&&a.type!=='listen'){
-     const mp3=document.createElement('button');mp3.type='button';mp3.className='rf-retry rf-audio-play';mp3.textContent='▶ MP3';mp3.title='تشغيل التسجيل الأصلي المرفق';
-     mp3.onclick=e=>{e.stopPropagation();playActivityAudio(a);};row.appendChild(mp3);
+ function studentRow(slot,a,label,onMain,onRetry,teacherPreview=false){
+   const row=document.createElement('div');row.className='rf-ex-row'+(teacherPreview?' rf-teacher-preview':'');
+   const savedX=clampPct(Number(a.x)||0,0,100);
+   const hasSavedAnchor=a.uiAnchor==='left'||a.uiAnchor==='right';
+   const anchor=hasSavedAnchor?a.uiAnchor:(savedX>55?'right':'left');
+   // Legacy JSON places default action buttons at x=91%, which leaves their
+   // long labels over the printed sentence. Put only untouched right-side rows
+   // at the page's right margin. Teacher-dragged coordinates are never changed.
+   const rowX=!hasSavedAnchor&&anchor==='right'?99.2:savedX;
+   row.dataset.anchor=anchor;
+   row.dataset.activity=String(a.id);
+   row.style.top=clampPct(Number(a.y)||0,0,100)+'%';
+   row.style.transform='translate(0,-50%)';
+   row.style.maxWidth='76%';
+   if(anchor==='right'){
+     row.style.left='auto';row.style.right=(100-rowX)+'%';row.style.transformOrigin='right center';
+   }else{
+     row.style.left=rowX+'%';row.style.right='auto';row.style.transformOrigin='left center';
    }
-   if(onRetry){const r=document.createElement('button');r.type='button';r.className='rf-retry';r.textContent='\u21BB';r.onclick=e=>{e.stopPropagation();onRetry();};row.appendChild(r);}
+   const main=document.createElement('button');main.type='button';main.className='rf-pin';
+   const mobileLabels={read:'اقرأ',listen:'اسمع',fill:'اكتب',match:'صل',choice:'اختر'};
+   const mobile=window.matchMedia&&window.matchMedia('(max-width:700px)').matches;
+   const compactLabel=mobileLabels[a.type];
+   main.textContent=mobile&&compactLabel?compactLabel:label;
+   main.title=label;main.setAttribute('aria-label',label);
+   let suppressClick=false;
+   main.onclick=e=>{e.stopPropagation();if(suppressClick){suppressClick=false;return;}if(teacherPreview)edit(a);else if(onMain)onMain();};
+   row.appendChild(main);
+   // Keep the teacher's MP3 visible in exactly the same place in both modes.
+   if(a&&a.audio&&a.type!=='listen'){
+     const mp3=document.createElement('button');mp3.type='button';mp3.className='rf-retry rf-audio-play';mp3.textContent=(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)?'▶':'▶ MP3';mp3.title='تشغيل التسجيل الأصلي المرفق';mp3.setAttribute('aria-label','تشغيل التسجيل الأصلي المرفق');
+     mp3.onclick=e=>{e.stopPropagation();if(teacherPreview)edit(a);else playActivityAudio(a);};row.appendChild(mp3);
+   }
+   if(onRetry || (teacherPreview&&a.type!=='listen')){
+     const r=document.createElement('button');r.type='button';r.className='rf-retry';r.textContent='↻';
+     r.onclick=e=>{e.stopPropagation();if(teacherPreview)edit(a);else if(onRetry)onRetry();};row.appendChild(r);
+   }
+   if(teacherPreview){
+     let drag=null;
+     main.addEventListener('pointerdown',e=>{
+       if(!teacher||!e.isPrimary||e.button!==0)return;
+       e.preventDefault();e.stopPropagation();
+       try{main.setPointerCapture(e.pointerId);}catch(_){}
+       const rr=row.getBoundingClientRect(),sr=slot.getBoundingClientRect();
+       drag={id:e.pointerId,offsetX:e.clientX-rr.left,offsetY:e.clientY-(rr.top+rr.height/2),widthPct:rr.width/sr.width*100,anchor,original:{x:rowX,y:a.y},current:{x:rowX,y:a.y},moved:false};
+     });
+     main.addEventListener('pointermove',e=>{
+       if(!drag||drag.id!==e.pointerId)return;
+       e.preventDefault();e.stopPropagation();
+       const sr=slot.getBoundingClientRect();
+       const left=(e.clientX-drag.offsetX-sr.left)/sr.width*100;
+       let x=drag.anchor==='right'?left+drag.widthPct:left;
+       x=drag.anchor==='right'?clampPct(x,drag.widthPct,100):clampPct(x,0,100-drag.widthPct);
+       const y=clampPct((e.clientY-drag.offsetY-sr.top)/sr.height*100,0,100);
+       if(!drag.moved&&Math.hypot(x-drag.original.x,y-drag.original.y)<0.35)return;
+       drag.moved=true;drag.current={x,y};
+       row.style.top=y+'%';
+       if(drag.anchor==='right'){row.style.left='auto';row.style.right=(100-x)+'%';}
+       else{row.style.left=x+'%';row.style.right='auto';}
+     });
+     const finish=(e,cancelled=false)=>{
+       if(!drag||drag.id!==e.pointerId)return;
+       e.preventDefault();e.stopPropagation();
+       const state=drag;drag=null;
+       if(!state.moved){return;}
+       suppressClick=true;setTimeout(()=>{suppressClick=false;},100);
+       if(cancelled){renderPins();return;}
+       const sr=slot.getBoundingClientRect();
+       if(e.clientX<sr.left||e.clientX>sr.right||e.clientY<sr.top||e.clientY>sr.bottom){renderPins();status('أفلت زر النشاط داخل صفحة الكتاب.');return;}
+       const previous={page:a.page,x:a.x,y:a.y,uiAnchor:a.uiAnchor};
+       a.page=pageNum(slot.querySelector('img'));a.x=state.current.x;a.y=state.current.y;a.uiAnchor=state.anchor;
+       if(!save()){Object.assign(a,previous);status('تعذّر حفظ موضع النشاط.');}
+       else status('تم حفظ موضع النشاط.');
+       renderPins();
+     };
+     main.addEventListener('pointerup',e=>finish(e,false));
+     main.addEventListener('pointercancel',e=>finish(e,true));
+   }
    slot.appendChild(row);return row;
  }
+ function teacherActivityRow(slot,a,label){
+   const retry=(a.type==='listen'&&!a.solution)?null:()=>edit(a);
+   const row=studentRow(slot,a,label,()=>edit(a),retry,true);
+   if(a.type==='listen'&&a.solution){
+     const answer=document.createElement('button');answer.type='button';answer.className='rf-retry';answer.textContent='الحل';
+     answer.onclick=e=>{e.stopPropagation();edit(a);};row.appendChild(answer);
+   }
+   return row;
+ }
+
  function plainPrompt(slot,a,topPct,text){
    const content=text!==undefined?text:(a.prompt||'');
    if(!content)return;
@@ -1104,7 +1263,8 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
        const shown=pointPlacement&&pointPlacement.activity.id===a.id?pointPlacement.points:points;
        shown.forEach(pair=>['left','right'].forEach(side=>{
          const point=pair&&pair[side];if(!point)return;
-         const dot=document.createElement('button');dot.type='button';dot.className='rf-match-point preview';dot.dataset.side=side;dot.style.left=(point.x*100)+'%';dot.style.top=(point.y*100)+'%';dot.setAttribute('aria-label',side==='left'?'نقطة الصورة':'نقطة الإجابة');
+         const dot=document.createElement('button');dot.type='button';dot.className='rf-match-point preview';dot.dataset.side=side;
+         dot.style.left=(point.x*100)+'%';dot.style.top=(point.y*100)+'%';dot.setAttribute('aria-label',side==='left'?'نقطة البداية':'نقطة النهاية');
          if(side==='right')dot.style.background='#e58a17';
          overlay.appendChild(dot);enableTeacherMatchPointDrag(dot,a,point,overlay);
        }));
@@ -1114,79 +1274,101 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
    }
    studentRow(slot,a,'↔ توصيل',()=>speakPrompt(a),()=>clearAnswer(a));
    if(!configured)return;
-   // the dots and the free lines are always on the page
    const overlay=document.createElement('div');overlay.className='rf-match-overlay';overlay.dataset.activity=a.id;
    const svg=svgEl('svg');svg.setAttribute('class','rf-match-svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');overlay.appendChild(svg);
    const toPercent=e=>{const r=overlay.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];};
-   const pathD=pts=>pts.map((q,i)=>(i?'L':'M')+(q[0]*100).toFixed(2)+' '+(q[1]*100).toFixed(2)).join(' ');
-   const links=Array.isArray(matchAnswers[a.id])?matchAnswers[a.id]:[];
-   links.forEach(link=>{
-     if(!Array.isArray(link.path)||link.path.length<2)return;
-     const path=svgEl('path');path.setAttribute('class','rf-match-line');path.setAttribute('d',pathD(link.path));path.setAttribute('stroke',link.correct?'#16843b':'#d82d2d');svg.appendChild(path);
-   });
-   const preview=svgEl('path');preview.setAttribute('class','rf-match-line');preview.setAttribute('stroke','#1684d8');preview.style.display='none';svg.appendChild(preview);
+   const pointAt=(side,index)=>[points[index][side].x,points[index][side].y];
+   const pathD=pts=>{
+     if(!pts.length)return '';
+     if(pts.length===1)return 'M'+(pts[0][0]*100).toFixed(2)+' '+(pts[0][1]*100).toFixed(2);
+     let d='M'+(pts[0][0]*100).toFixed(2)+' '+(pts[0][1]*100).toFixed(2);
+     if(pts.length===2)return d+' L'+(pts[1][0]*100).toFixed(2)+' '+(pts[1][1]*100).toFixed(2);
+     for(let i=1;i<pts.length-1;i++){
+       const mid=[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2];
+       d+=' Q'+(pts[i][0]*100).toFixed(2)+' '+(pts[i][1]*100).toFixed(2)+' '+(mid[0]*100).toFixed(2)+' '+(mid[1]*100).toFixed(2);
+     }
+     const last=pts[pts.length-1];d+=' L'+(last[0]*100).toFixed(2)+' '+(last[1]*100).toFixed(2);return d;
+   };
+   const redraw=()=>{
+     svg.querySelectorAll('path.rf-match-line:not(.rf-match-preview)').forEach(p=>p.remove());
+     (Array.isArray(matchAnswers[a.id])?matchAnswers[a.id]:[]).forEach(link=>{
+       if(!Array.isArray(link.path)||link.path.length<2)return;
+       const path=svgEl('path');path.setAttribute('class','rf-match-line');path.setAttribute('d',pathD(link.path));
+       path.setAttribute('stroke',link.correct?'#16843b':'#d82d2d');svg.appendChild(path);
+     });
+   };
+   redraw();
+   const preview=svgEl('path');preview.setAttribute('class','rf-match-line rf-match-preview');preview.setAttribute('stroke','#1684d8');svg.appendChild(preview);
    const hitDot=e=>{
      const r=overlay.getBoundingClientRect();let best=null;
      points.forEach((pair,index)=>['left','right'].forEach(side=>{
        const pt=pair[side];if(!pt)return;
        const d=Math.hypot(e.clientX-(r.left+pt.x*r.width),e.clientY-(r.top+pt.y*r.height));
-       if(d<=26&&(!best||d<best.d))best={side,index,d};
+       if(d<=32&&(!best||d<best.d))best={side,index,d};
      }));
      return best;
+   };
+   let selected=null,drag=null;
+   const clearSelected=()=>{overlay.querySelectorAll('.rf-match-point.selected').forEach(el=>el.classList.remove('selected'));selected=null;};
+   const commit=(from,to,path)=>{
+     if(!from||!to||from.side===to.side)return false;
+     let saved=path.slice();
+     const startPoint=pointAt(from.side,from.index),endPoint=pointAt(to.side,to.index);
+     if(!saved.length)saved=[startPoint,endPoint];
+     saved[0]=startPoint;
+     const last=saved[saved.length-1];
+     if(Math.hypot(last[0]-endPoint[0],last[1]-endPoint[1])>.008)saved.push(endPoint);else saved[saved.length-1]=endPoint;
+     if(from.side==='right')saved.reverse();
+     const leftIndex=from.side==='left'?from.index:to.index;
+     const rightIndex=from.side==='right'?from.index:to.index;
+     const previous=Array.isArray(matchAnswers[a.id])?matchAnswers[a.id].slice():[];
+     const next=previous.filter(link=>link.from!==leftIndex&&link.to!==rightIndex);
+     const correct=leftIndex===rightIndex;
+     next.push({from:leftIndex,to:rightIndex,correct,path:saved});matchAnswers[a.id]=next;
+     if(!saveMatchAnswers()){matchAnswers[a.id]=previous;clearSelected();return false;}
+     clearSelected();redraw();
+     const allRight=next.length===points.length&&next.every(link=>link.correct);
+     status(allRight?'أحسنت! وصلت جميع الأزواج الصحيحة.':(correct?'إجابة صحيحة':'إجابة غير صحيحة؛ جرّب مرة أخرى.'));
+     return true;
    };
    points.forEach((pair,index)=>['left','right'].forEach(side=>{
      const pt=pair[side];if(!pt)return;
      const dot=document.createElement('button');dot.type='button';dot.className='rf-match-point';dot.dataset.side=side;dot.dataset.index=String(index);
-     dot.style.left=(pt.x*100)+'%';dot.style.top=(pt.y*100)+'%';dot.setAttribute('aria-label',side==='left'?'نقطة الصورة':'نقطة الإجابة');
+     dot.style.left=(pt.x*100)+'%';dot.style.top=(pt.y*100)+'%';dot.setAttribute('aria-label',(side==='left'?'نقطة البداية ':'نقطة النهاية ')+(index+1));
      if(side==='right')dot.style.background='#e58a17';
-     let drag=null;
      dot.addEventListener('pointerdown',e=>{
        if(!e.isPrimary||e.button!==0)return;
-       e.preventDefault();e.stopPropagation();dot.setPointerCapture(e.pointerId);
-       drag={pointerId:e.pointerId,side,index,path:[toPercent(e)]};
-       preview.style.display='';preview.setAttribute('d',pathD(drag.path));
+       e.preventDefault();e.stopPropagation();try{dot.setPointerCapture(e.pointerId);}catch(_){}
+       drag={pointerId:e.pointerId,from:{side,index},path:[pointAt(side,index)],moved:false};
      });
      dot.addEventListener('pointermove',e=>{
        if(!drag||drag.pointerId!==e.pointerId)return;
-       e.preventDefault();drag.path.push(toPercent(e));preview.setAttribute('d',pathD(drag.path));
+       e.preventDefault();e.stopPropagation();
+       const p=toPercent(e),last=drag.path[drag.path.length-1];
+       if(Math.hypot(p[0]-last[0],p[1]-last[1])>.0025){drag.path.push(p);drag.moved=true;preview.setAttribute('d',pathD(drag.path));}
      });
-     const finish=(e,cancelled)=>{
+     dot.addEventListener('pointerup',e=>{
        if(!drag||drag.pointerId!==e.pointerId)return;
-       const current=drag;drag=null;preview.style.display='none';
-       if(cancelled)return;
-       const end=hitDot(e);
-       if(!end||end.side===current.side){status('أوصل الخط إلى نقطة من الجهة الأخرى.');return;}
-       const leftIndex=current.side==='left'?current.index:end.index;
-       const rightIndex=current.side==='right'?current.index:end.index;
-       const path=current.side==='left'?current.path:current.path.slice().reverse();
-       const previous=Array.isArray(matchAnswers[a.id])?matchAnswers[a.id].slice():[];
-       const next=previous.filter(link=>link.from!==leftIndex&&link.to!==rightIndex);
-       next.push({from:leftIndex,to:rightIndex,correct:leftIndex===rightIndex,path});
-       matchAnswers[a.id]=next;
-       if(!saveMatchAnswers()){matchAnswers[a.id]=previous;return;}
-       const allRight=next.length===points.length&&next.every(link=>link.correct);
-       status(allRight?'أحسنت! وصلت جميع الأزواج الصحيحة.':(leftIndex===rightIndex?'إجابة صحيحة':'إجابة غير صحيحة؛ جرّب مرة أخرى.'));
-       // Redraw only the SVG lines inside this overlay — no renderPins() so YouTube keeps playing
-       const svg=overlay.querySelector('svg');if(svg){
-         const links2=Array.isArray(matchAnswers[a.id])?matchAnswers[a.id]:[];
-         svg.querySelectorAll('path.rf-match-line').forEach(p=>p.remove());
-         links2.forEach(link=>{
-           if(!Array.isArray(link.path)||link.path.length<2)return;
-           const path2=document.createElementNS('http://www.w3.org/2000/svg','path');
-           path2.setAttribute('d',link.path.map((q,i)=>(i?'L':'M')+(q[0]*100).toFixed(2)+' '+(q[1]*100).toFixed(2)).join(' '));
-           path2.setAttribute('class','rf-match-line');
-           path2.setAttribute('stroke',link.correct?'#16843b':'#d82e3f');
-           path2.setAttribute('stroke-width','3');path2.setAttribute('fill','none');
-           svg.appendChild(path2);
-         });
+       e.preventDefault();e.stopPropagation();
+       const current=drag;drag=null;preview.removeAttribute('d');const end=hitDot(e);
+       if(current.moved&&end&&end.side!==current.from.side){
+         const path=current.path.concat([pointAt(end.side,end.index)]);commit(current.from,end,path);return;
        }
-     };
-     dot.addEventListener('pointerup',e=>finish(e,false));
-     dot.addEventListener('pointercancel',e=>finish(e,true));
+       if(!current.moved&&selected&&selected.from.side!==current.from.side){
+         commit(selected.from,current.from,selected.path.concat([pointAt(current.from.side,current.from.index)]));return;
+       }
+       clearSelected();selected={from:current.from,path:current.path};dot.classList.add('selected');
+       status('تم تحديد النقطة. اختر أو ارسم إلى نقطة الجهة الأخرى.');
+     });
+     dot.addEventListener('pointercancel',e=>{
+       if(!drag||drag.pointerId!==e.pointerId)return;
+       drag=null;preview.removeAttribute('d');clearSelected();
+     });
      overlay.appendChild(dot);
    }));
    slot.appendChild(overlay);
  }
+
  function findVideoNode(className,activityId){
    return Array.from(document.querySelectorAll('.'+className)).find(node=>node.dataset.activity===String(activityId))||null;
  }
@@ -1206,9 +1388,29 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
      iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), 'https://www.youtube.com');
    }catch(_){}
  }
+ function closeStudentPlayer(){document.querySelector('.rf-student-player')?.remove();}
+ function addStudentVideo(slot,activity){
+   const box=savedVideoBox(activity);
+   studentRow(slot,{...activity,x:box.x,y:box.y,uiAnchor:'left'},'▶ '+(activity.label||'فيديو الدرس'),()=>{
+     if(document.querySelector('.rf-student-player')?.dataset.activity===String(activity.id))return;
+     closeStudentPlayer();
+     const player=document.createElement('section');player.className='rf-student-player';player.dataset.activity=activity.id;player.setAttribute('aria-label','فيديو الدرس');
+     const bar=document.createElement('div');bar.className='rf-video-bar';
+     const title=document.createElement('span');title.className='rf-video-title';title.textContent=activity.label||'فيديو الدرس';
+     const size=document.createElement('button');size.type='button';size.className='rf-student-size';size.textContent='تكبير';size.setAttribute('aria-pressed','false');
+     size.onclick=()=>{const large=player.classList.toggle('expanded');size.textContent=large?'تصغير':'تكبير';size.setAttribute('aria-pressed',String(large));};
+     const close=document.createElement('button');close.type='button';close.className='rf-video-hide';close.textContent='×';close.setAttribute('aria-label','إغلاق الفيديو');close.onclick=closeStudentPlayer;
+     const frame=document.createElement('div');frame.className='rf-video-frame';
+     const embed=youtubeEmbedUrl(activity.youtubeUrl);
+     if(embed&&/^https?:$/.test(location.protocol))frame.appendChild(makeYoutubeIframe(embed,activity));
+     else{const warning=document.createElement('div');warning.className='rf-video-missing';warning.textContent=embed?'افتح الكتاب من رابط موقع لتشغيل الفيديو هنا.':'رابط الفيديو غير صالح.';frame.appendChild(warning);}
+     bar.append(title,size,close);player.append(bar,frame);$('rf-viewer').appendChild(player);
+   });
+ }
  function addYoutubeVideo(slot,activity){
+   if(!teacher){addStudentVideo(slot,activity);return;}
    const embed=youtubeEmbedUrl(activity.youtubeUrl);
-   const box=activity.videoBox?{...activity.videoBox}:initialVideoBox(activity);
+   const box=savedVideoBox(activity);
    let windowBox=findVideoNode('rf-video-window',activity.id);
    let minimized=findVideoNode('rf-video-minimized',activity.id);
 
@@ -1313,7 +1515,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
      try{handle.setPointerCapture(event.pointerId);}catch(_){ }
      // The window and its handlers survive renderPins(). Start from the latest saved
      // geometry, not the box captured when this window was first created.
-     const original=activity.videoBox?{...activity.videoBox}:initialVideoBox(activity);
+     const original=savedVideoBox(activity);
      const rect=slot.getBoundingClientRect();
      const state={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,moved:false,original,current:{...original},rect};
      if(resizing)resizeDrag=state;else drag=state;
@@ -1342,8 +1544,8 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
      if(resizing)resizeDrag=null;else drag=null;
      if(!state.moved)return;
      if(cancelled){renderPins();return;}
-     const previous=activity.videoBox?{...activity.videoBox}:initialVideoBox(activity);
-     activity.videoBox={...state.current};
+     const previous=savedVideoBox(activity);
+     activity.videoBox=savedVideoBox({...activity,videoBox:state.current});
      if(!save()){
        activity.videoBox=previous;status('تعذّر حفظ موضع أو حجم نافذة الفيديو.');
      }else status(resizing?'تم حفظ حجم نافذة الفيديو.':'تم حفظ موضع نافذة الفيديو.');
@@ -1361,6 +1563,18 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
    windowBox.appendChild(handle);
    slot.appendChild(windowBox);
  }
+
+ // Kept as a compatibility hook for older calls. Never move student rows away
+ // from their teacher-saved coordinates; the whole book transform scales them.
+ function spaceStudentRows(){
+   document.querySelectorAll('.rf-ex-row').forEach(row=>{
+     row.style.removeProperty('--rf-row-x');
+     row.style.removeProperty('--rf-row-y');
+   });
+ }
+
+ document.body.classList.remove('rf-teacher');
+ document.querySelectorAll('.rf-video-window,.rf-video-minimized,.rf-student-player').forEach(node=>node.remove());
  function renderPins(){
   redrawers.length=0;
    // Remove obsolete video nodes only when the activity was actually deleted or changed type.
@@ -1382,52 +1596,25 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
          else if(a.type==='listen')renderStudentListen(slot,a);
          return;
        }
-       // teacher: the activity is shown with its edit button and can be moved
-       if(a.type==='choice'){addChoiceOverlay(slot,a);return;}
+       // Teacher sees the same action row and anchor that the student will see.
+       const labels={listen:'🔊 استمع',read:'🔊 اقرأ النص',choice:'☑ اختيار',fill:'✎ اكتب',match:'↔ توصيل'};
+       if(a.type==='choice')addChoiceOverlay(slot,a);
        if(a.type==='match')renderMatch(slot,a);
        if(a.type==='fill')renderTeacherBlanks(slot,a);
-       let b=document.createElement('button');b.className='rf-pin';b.textContent=(a.label||({listen:'🔊 استماع',read:'📖 قراءة',choice:'☑ اختيار',fill:'✎ فراغ',write:'✍ كتابة',match:'↔ توصيل'}[a.type]||'نشاط'));
-       b.style.left=a.x+'%';b.style.top=a.y+'%';b.style.pointerEvents='auto';b.onclick=e=>{e.stopPropagation();if(pointPlacement)return;edit(a);};
-       let pinDrag=null;
-       b.addEventListener('pointerdown',e=>{
-         if(!teacher||!e.isPrimary||e.button!==0)return;
-         e.preventDefault();e.stopPropagation();b.setPointerCapture(e.pointerId);
-         pinDrag={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};
-       });
-       b.addEventListener('pointermove',e=>{
-         if(!pinDrag||pinDrag.pointerId!==e.pointerId)return;
-         e.preventDefault();e.stopPropagation();
-         if(!pinDrag.moved&&Math.hypot(e.clientX-pinDrag.startX,e.clientY-pinDrag.startY)<3)return;
-         pinDrag.moved=true;
-         const ownRect=slot.getBoundingClientRect();Object.assign(b.style,{position:'absolute',left:((e.clientX-ownRect.left)/ownRect.width*100)+'%',top:((e.clientY-ownRect.top)/ownRect.height*100)+'%',zIndex:'30'});
-       });
-       const finishPinDrag=(e,cancelled=false)=>{
-         if(!pinDrag||pinDrag.pointerId!==e.pointerId)return;
-         e.preventDefault();e.stopPropagation();
-         const moved=pinDrag.moved;pinDrag=null;
-         if(cancelled){renderPins();status('تم إلغاء تحريك الزر.');return;}
-         if(!moved){edit(a);return;}
-         const target=visibleSlots().find(candidate=>{
-           const rect=candidate.getBoundingClientRect();
-           return e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;
-         });
-         if(!target){renderPins();status('أفلت الزر داخل صفحة من الكتاب.');return;}
-         const rect=target.getBoundingClientRect(),previous={page:a.page,x:a.x,y:a.y};
-         a.page=pageNum(target.querySelector('img'));
-         a.x=Math.max(0,Math.min(100,(e.clientX-rect.left)/rect.width*100));
-         a.y=Math.max(0,Math.min(100,(e.clientY-rect.top)/rect.height*100));
-         if(!save()){Object.assign(a,previous);status('تعذّر حفظ موضع الزر الجديد.');}
-         else status('تم حفظ موضع الزر الجديد.');
-         renderPins();
-       };
-       b.addEventListener('pointerup',finishPinDrag);
-       b.addEventListener('pointercancel',e=>finishPinDrag(e,true));
-       layer.appendChild(b);
+       if(a.type==='listen'||a.type==='read'||a.type==='fill'||a.type==='match'){
+         teacherActivityRow(slot,a,labels[a.type]);
+       }else{
+         const b=document.createElement('button');b.className='rf-pin';b.textContent=(a.label||'نشاط');
+         b.style.left=a.x+'%';b.style.top=a.y+'%';b.style.transform='translate(0,-50%)';b.style.pointerEvents='auto';
+         b.onclick=e=>{e.stopPropagation();if(pointPlacement)return;edit(a);};layer.appendChild(b);
+       }
      });
      slot.appendChild(layer);
    });
+   if(teacher)closeStudentPlayer();
+   spaceStudentRows();
  }
- document.addEventListener('bookpageschange',renderPins);
+ document.addEventListener('bookpageschange',()=>{closeStudentPlayer();renderPins();});
  const isEditing=()=>{const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(range|file|checkbox|radio|button)$/i.test(a.type)))&&!!a.closest('#stage');};
   let lastLayoutKey='';
   const redrawAll=()=>redrawers.slice().forEach(f=>{try{f();}catch(e){}});
@@ -1437,7 +1624,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
     if(key===lastLayoutKey)return;
     lastLayoutKey=key;renderPins();
   });
-  document.addEventListener('rf-zoomend',redrawAll);
+  document.addEventListener('rf-zoomend',()=>{redrawAll();spaceStudentRows();});
  function setDrawing(active){
    document.getElementById('stage').classList.toggle('drawing',active);
    $('rf-draw').classList.toggle('active',active);$('rf-draw').setAttribute('aria-pressed',String(active));
@@ -1616,11 +1803,25 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
      status(cancellingChoice?'تم إلغاء تحديد مواضع الإجابات.':'تم إلغاء تحديد نقاط التوصيل');
    }
  });
+ let pdfJsLoading=null;
+ function ensurePdfJs(){
+   if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+   if(pdfJsLoading)return pdfJsLoading;
+   pdfJsLoading=new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+     script.async=true;
+     script.onload=()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error('PDF.js loaded without its API.'));
+     script.onerror=()=>{pdfJsLoading=null;reject(new Error('PDF.js could not be downloaded.'))};
+     document.head.appendChild(script);
+   });
+   return pdfJsLoading;
+ }
  $('rf-pdf').onchange=async e=>{
    const file=e.target.files[0];if(!file)return;
    if(activities.length&&!confirm('عند تحميل PDF جديد ستُحذف الأنشطة الحالية والرسومات. هل تريد المتابعة؟')){e.target.value='';status('تم إلغاء تحميل PDF الجديد.');return;}
-   if(!window.pdfjsLib){status('تعذّر تحميل مكتبة PDF. تحقق من الاتصال بالإنترنت.');return;}
    try{
+     await ensurePdfJs();
      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
      const bytes=new Uint8Array(await file.arrayBuffer());
      const pdf=await pdfjsLib.getDocument({data:bytes}).promise;
@@ -1646,42 +1847,50 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);
    });
  }
- async function studentPageData(){
-   if(Array.isArray(window.RF_PAGE_DATA)&&window.RF_PAGE_DATA.length)return window.RF_PAGE_DATA;
-   const pages=[];
-   for(let i=1;i<=105;i++){
-     status('جارٍ تجهيز الصفحة '+i+' من 105 للتصدير');
-     const response=await fetch('pages/p-'+String(i).padStart(3,'0')+'.jpg');
-     if(!response.ok)throw new Error('تعذّر تحميل صورة الصفحة '+i+'. افتح الكتاب عبر خادم محلي ثم أعد المحاولة.');
-     pages.push(await blobToDataUrl(await response.blob()));
-   }
-   return pages;
+ // Do not embed all 105 workbook scans into the student HTML.
+ // Standard books already have external pages/p-001.jpg ... pages/p-105.jpg files.
+ // Keep embedded page data only for a PDF that the teacher uploaded in this session.
+ function studentPageDataForExport(){
+   return Array.isArray(window.RF_PAGE_DATA)&&window.RF_PAGE_DATA.length
+     ? window.RF_PAGE_DATA
+     : null;
  }
  $('rf-export-book').onclick=async()=>{
    try{
-     const pages=await studentPageData();
+     // Export the exact page-relative videoBox saved when the teacher moved/resized it.
+     const pages=studentPageDataForExport();
+     // Standard books reference their existing /pages JPEGs directly. This keeps
+     // the exported HTML small and lets the browser download only pages as needed.
+     // A teacher-uploaded PDF has no external page files, so retain its page data.
+     const pageCount=pages?pages.length:(Number(window.RF_PAGE_COUNT)||105);
      // Resolve relative audio assets and embed them in the standalone student HTML.
      // This keeps the imported activities small (paths only) while making exports self-contained.
      const exportActivities=await Promise.all(activities.map(async activity=>{
+       const snapshot=activity.type==='video'?{...activity,videoBox:savedVideoBox(activity)}:{...activity};
        const src=String(activity.audio||'').trim();
-       if(!src||/^(data:|blob:|https?:)/i.test(src))return {...activity};
+       if(!src||/^(data:|blob:|https?:)/i.test(src))return snapshot;
        const response=await fetch(src);
        if(!response.ok)throw new Error('تعذّر تضمين ملف الصوت '+src+'. تأكد من وجود مجلد audio بجوار index.html.');
        const blob=await response.blob();
-       return {...activity,audio:await blobToDataUrl(blob)};
+       return {...snapshot,audio:await blobToDataUrl(blob)};
      }));
      const safeJson=value=>JSON.stringify(value).replace(/</g,'\\u003c');
-     const data='<script>window.RF_PAGE_DATA='+safeJson(pages)+';window.RF_ACTIVITIES='+safeJson(exportActivities)+';window.RF_DRAWINGS='+safeJson(drawings)+';window.RF_MATCH_ANSWERS='+safeJson(matchAnswers)+';window.RF_WRITING_DRAWINGS='+safeJson(writingDrawings)+';window.RF_CHOICE_ANSWERS='+safeJson(choiceAnswers)+';window.RF_FILL_ANSWERS='+safeJson(fillAnswers)+';window.RF_TEXT_ANSWERS='+safeJson(textAnswers)+';<\/script>'+
+     const pageSource=pages?('window.RF_PAGE_DATA='+safeJson(pages)+';'):'window.RF_PAGE_COUNT='+pageCount+';';
+     const data='<script>'+pageSource+'window.RF_ACTIVITIES='+safeJson(exportActivities)+';window.RF_DRAWINGS='+safeJson(drawings)+';window.RF_MATCH_ANSWERS='+safeJson(matchAnswers)+';window.RF_WRITING_DRAWINGS='+safeJson(writingDrawings)+';window.RF_CHOICE_ANSWERS='+safeJson(choiceAnswers)+';window.RF_FILL_ANSWERS='+safeJson(fillAnswers)+';window.RF_TEXT_ANSWERS='+safeJson(textAnswers)+';<\/script>'+
        '<style>#rf-teacher-bar,#rf-mode, #rf-add,#rf-pdf,#rf-export-book,#rf-export,#rf-import,#rf-file,[data-teacher-only]{display:none!important}#rf-panel{display:none!important}</style>';
      const marker='<script>\n(function(){';
-     const source=document.documentElement.outerHTML;
+     const clean=document.documentElement.cloneNode(true);
+     clean.querySelectorAll('.slot').forEach(slot=>{slot.replaceChildren();slot.removeAttribute('data-page-index');});
+     clean.querySelector('.rf-student-player')?.remove();
+     clean.querySelector('body').classList.remove('rf-teacher');
+     const source='<!DOCTYPE html>\n'+clean.outerHTML;
      if(!source.includes(marker))throw new Error('تعذّر تجهيز نسخة الطالب.');
      const html=source.replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>','').replace(marker,data+marker);
      const name=((document.querySelector('h1').textContent||'interactive-book').trim().replace(/[\\/:*?"<>|]/g,'')||'interactive-book')+'-student.html';
      const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
      const link=document.createElement('a');link.href=url;link.download=name;link.click();
      setTimeout(()=>URL.revokeObjectURL(url),1000);
-     status('تم تصدير كتاب الطالب مع تضمين ملفات الصوت والصفحات والأنشطة');
+     status('تم تصدير نسخة الطالب بمواضع الفيديو الحالية. أعد التصدير بعد أي تغيير في موضع الفيديو.');
    }catch(error){status(error.message);}
  };
  function renderExercise(a,workspace){
@@ -1877,7 +2086,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
 
 <script>
 (function () {
-  let N = Array.isArray(window.RF_PAGE_DATA) && window.RF_PAGE_DATA.length ? window.RF_PAGE_DATA.length : 105;
+  let N = Array.isArray(window.RF_PAGE_DATA) && window.RF_PAGE_DATA.length ? window.RF_PAGE_DATA.length : (Number(window.RF_PAGE_COUNT)||105);
   const DUR = 950;
   const src = (i) => Array.isArray(window.RF_PAGE_DATA) ? window.RF_PAGE_DATA[i] : "pages/p-" + String(i + 1).padStart(3, "0") + ".jpg";
 
@@ -1910,7 +2119,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   }
   rebuildSpreads();
 
-  const imgHTML = (i) => (i == null ? "" : '<img alt="Page ' + (i + 1) + '" draggable="false" src="' + src(i) + '">');
+  const imgHTML = (i) => (i == null ? "" : '<img alt="Page ' + (i + 1) + '" draggable="false" loading="eager" decoding="async" fetchpriority="high" src="' + src(i) + '">');
   const setSlot = (el, i) => { el.innerHTML = imgHTML(i);el.dataset.pageIndex=i==null?'':String(i+1); };
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -1939,6 +2148,8 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
     let im = imgCache.get(i);
     if (!im) {
       im = new Image();
+      im.decoding = 'async';
+      im.fetchPriority = 'low';
       im.onload = () => { if (turn) drawTurn(); };
       im.src = src(i);
       imgCache.set(i, im);
@@ -1947,10 +2158,17 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   }
   const ready = (im) => !!im && im.complete && im.naturalWidth > 0;
   function preload(p) {
-    for (let k = p - 2; k <= p + 2; k++) {
-      if (k < 0 || k >= spreads.length) continue;
+    // Load only the current spread and the next one. The old +/-2 spread
+    // preloader fetched up to five spreads at once, wasting mobile data.
+    for (let k = p; k <= Math.min(p + 1, spreads.length - 1); k++) {
       for (const i of spreads[k]) if (i != null) getImg(i);
     }
+    // Keep at most the previous/current/next spread in the decoded-image map.
+    const keep = new Set();
+    for (let k = Math.max(0, p - 1); k <= Math.min(p + 1, spreads.length - 1); k++) {
+      for (const i of spreads[k]) if (i != null) keep.add(i);
+    }
+    for (const key of imgCache.keys()) if (!keep.has(key)) imgCache.delete(key);
   }
 
   /* ---------- static state ---------- */
@@ -2282,7 +2500,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   window.addEventListener("resize", () => { if (!turn && !drag) applyLayout(); });
   document.addEventListener("rf-layout", () => { if (!turn && !drag) { sizeCanvas(); applyLayout(); } });
   document.addEventListener("booksourcechange", () => {
-    N = Array.isArray(window.RF_PAGE_DATA) ? window.RF_PAGE_DATA.length : 105;
+    N = Array.isArray(window.RF_PAGE_DATA) ? window.RF_PAGE_DATA.length : (Number(window.RF_PAGE_COUNT)||105);
     if (!N) throw new Error("The book must contain at least one page.");
     rebuildSpreads();
     pos = 0;
@@ -2308,7 +2526,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   const $=id=>document.getElementById(id);
   const viewer=$('rf-viewer'), wrap=$('rf-wrap'), stage=$('stage'), dock=$('rf-dock');
   if(!viewer||!wrap||!stage)return;
-  const RATIO=0.73206, MAXZ=6, MINZ=1;
+  const RATIO=0.73206, MAXZ=6, MINZ=0.65;
   const view=window.RF_VIEW={scale:1,tx:0,ty:0};
   let baseW=0, baseH=0, lastKey='', zoomEndTimer=0, animTimer=0;
 
@@ -2335,6 +2553,13 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
     clampView();
     if(animate){wrap.classList.add('anim');clearTimeout(animTimer);animTimer=setTimeout(()=>wrap.classList.remove('anim'),260);}
     wrap.style.transform='translate('+view.tx.toFixed(2)+'px,'+view.ty.toFixed(2)+'px) scale('+view.scale.toFixed(4)+')';
+    // Button labels/padding are CSS-pixel sized. Without a base-page scale, the
+    // same button takes up a much larger percentage of a phone-sized page than
+    // of a desktop page and covers the printed words. Compute once from the
+    // unzoomed page width: teacher and student receive identical dimensions.
+    const referencePageWidth=600;
+    const pageUiScale=clamp((stage.offsetWidth||referencePageWidth)/referencePageWidth,0.62,1);
+    wrap.style.setProperty('--rf-ui-scale',pageUiScale.toFixed(3));
     const z=$('rf-zfit'); if(z)z.textContent=Math.round(view.scale*100)+'%';
   }
   function zoomEnd(){
@@ -2351,6 +2576,12 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   function fitPage(animate){view.scale=1;apply(animate);zoomEnd();}
   function fitToggle(){
     const b=box(), fw=b.vw/b.cw;
+    if(window.matchMedia('(max-width: 700px)').matches){
+      const fitW=Math.min(1,(b.vw-20)/b.cw);
+      if(view.scale>fitW+0.03){view.scale=fitW;view.tx=10;}
+      else{view.scale=1;view.tx=(b.vw-b.cw)/2;}
+      apply(true);zoomEnd();return;
+    }
     if(Math.abs(view.scale-1)<0.02&&fw>1.1){view.scale=fw;view.ty=0;apply(true);zoomEnd();}
     else fitPage(true);
   }
@@ -2375,13 +2606,16 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
     const bottomPad=mobile?12:0;
     const availableW=Math.max(1,baseW-leftPad-rightPad);
     const availableH=Math.max(1,baseH-topPad-bottomPad);
-    const w=Math.round(Math.min(availableW,availableH*RATIO)), h=Math.round(w/RATIO), key=w+'x'+h;
+    const dockExpanded=!!(dock&&!dock.classList.contains('collapsed'));
+    const mobilePageW=dockExpanded?Math.min(availableW,availableH*RATIO):Math.min(availableH*RATIO,availableW*1.28);
+    const w=Math.round(mobile?mobilePageW:Math.min(availableW,availableH*RATIO)), h=Math.round(w/RATIO), key=w+'x'+h;
     if(key!==lastKey){
       lastKey=key;
       const r=document.documentElement.style;
       r.setProperty('--rf-w',w+'px'); r.setProperty('--rf-h',h+'px');
       if(!first)view.scale=1;
       first=false;
+      if(mobile)view.tx=leftPad+(availableW-w)/2;
       apply(false);
       document.dispatchEvent(new Event('rf-layout'));
     }else apply(false);
@@ -2422,7 +2656,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   if(window.visualViewport)window.visualViewport.addEventListener('resize',watchKeyboard);
 
   /* ---------- gestures ---------- */
-  const UI='#rf-dock,#rf-close,#rf-teacher-bar,#rf-scrubbar,#rf-closed,.rf-video-window';
+  const UI='#rf-dock,#rf-close,#rf-teacher-bar,#rf-scrubbar,#rf-closed,.rf-video-window,.rf-student-player';
   const INTERACTIVE='button,input,textarea,select,label,a,.rf-write-area,.rf-choice-layer,.rf-match-overlay,.rf-match-prompt,.rf-ex-row,.rf-pin,.rf-blank-input,.rf-answer-input,.rf-blank-drag,.rf-match-point,.rf-video-window,.rf-retry';
   const ptrs=new Map(); let g=null, suppressClick=false;
   const touchCount=()=>[...ptrs.values()].filter(p=>p.type!=='mouse').length;
@@ -2450,7 +2684,9 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   }
   function endPinch(){
     g=null; wrap.style.willChange='';
-    if(view.scale<1){view.scale=1;apply(true);}
+    const mobile=window.matchMedia('(max-width: 700px)').matches;
+    const minScale=mobile?Math.min(1,(box().vw-20)/box().cw):1;
+    if(view.scale<minScale){view.scale=minScale;apply(true);}
     zoomEnd();
   }
 
@@ -2464,7 +2700,8 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
       e.stopPropagation();e.preventDefault();return;
     }
     if(g){e.stopPropagation();return;}
-    if(view.scale>1.02&&!stage.classList.contains('drawing')&&!e.target.closest(INTERACTIVE)){
+    const pageOverflowsX=box().cw*view.scale>box().vw-20;
+    if((view.scale>1.02||pageOverflowsX)&&!stage.classList.contains('drawing')&&!e.target.closest(INTERACTIVE)){
       g={type:'pan',id:e.pointerId,sx:e.clientX,sy:e.clientY,tx0:view.tx,ty0:view.ty,moved:false};
     }
   },true);
@@ -2492,7 +2729,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
       if(touchCount()<2){
         endPinch();
         const rest=[...ptrs.entries()].find(([,q])=>q.type!=='mouse');
-        if(rest){const [id,q]=rest;q.swallow=true;if(view.scale>1.02)g={type:'pan',id,sx:q.x,sy:q.y,tx0:view.tx,ty0:view.ty,moved:true};}
+        if(rest){const [id,q]=rest;q.swallow=true;if(view.scale>1.02||box().cw*view.scale>box().vw-20)g={type:'pan',id,sx:q.x,sy:q.y,tx0:view.tx,ty0:view.ty,moved:true};}
       }
       return;
     }
@@ -2511,7 +2748,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
     e.preventDefault();
     const r=vrect(), cx=e.clientX-r.left, cy=e.clientY-r.top;
     if(e.ctrlKey||e.metaKey){zoomAt(view.scale*Math.exp(-e.deltaY*0.01),cx,cy,false);zoomEnd();}
-    else if(view.scale>1.02||box().ch>box().vh){view.tx-=e.deltaX;view.ty-=e.deltaY;apply(false);}
+    else if(view.scale>1.02||box().ch>box().vh||box().cw*view.scale>box().vw-20){view.tx-=e.deltaX;view.ty-=e.deltaY;apply(false);}
   },{passive:false});
   ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 
@@ -2525,6 +2762,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   $('rf-dock-toggle').addEventListener('click',()=>{
     const c=dock.classList.toggle('collapsed');
     $('rf-dock-toggle').setAttribute('aria-expanded',String(!c));
+    layout();
     apply(false);
   });
   const scrubbar=$('rf-scrubbar'); let scrubTimer=0;
@@ -2551,6 +2789,7 @@ const ERASER_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
   const closed=$('rf-closed');
   function showClosed(){closed.hidden=false;}
   $('rf-close').addEventListener('click',()=>{
+    viewer.querySelector('.rf-student-player')?.remove();
     try{if(window.parent&&window.parent!==window){window.parent.postMessage({type:'rafeeq-close-book'},'*');}}catch(_){}
     try{window.close();}catch(_){}
     setTimeout(()=>{

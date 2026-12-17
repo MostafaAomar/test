@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extract Audio from Student Book</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:24px;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f5fa;color:#17233d}.wrap{max-width:760px;margin:32px auto;background:#fff;border:1px solid #dce3f0;border-radius:18px;padding:26px;box-shadow:0 12px 36px #17233d12}h1{font-size:25px;margin:0 0 8px}p{margin:8px 0 16px}.sub{color:#53627b}.step{background:#f4f7fc;border-radius:12px;padding:14px;margin:18px 0}.step strong{display:block;margin-bottom:4px}input[type=file]{display:block;width:100%;margin:16px 0;padding:14px;border:1px dashed #9aa9c3;border-radius:10px;background:#fafcff}button{border:0;border-radius:10px;padding:13px 20px;background:#2463d3;color:#fff;font-size:16px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.bar{height:12px;background:#e6ebf4;border-radius:20px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:#2463d3;transition:width .15s}.status{padding:12px;background:#f4f7fc;border-radius:10px;min-height:48px;white-space:pre-wrap}.warn{color:#815400;background:#fff7e2;border-radius:10px;padding:12px}.ar{direction:rtl;text-align:right}small{color:#66748b}code{background:#eef2f8;padding:2px 5px;border-radius:5px}label{display:block;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Extract audio from the student book</h1>
+  <p class="sub">Moves the MP3 files that are embedded inside the student HTML (as Base64 text) into a separate <code>audio</code> folder. The HTML becomes much smaller and each recording downloads only when a student presses play. Everything runs locally in this browser.</p>
+  <div class="step">
+    <strong>Step 1 — Choose the exported student HTML</strong>
+    <input id="file" type="file" accept=".html,.htm,text/html">
+    <small id="fileInfo">No file selected.</small>
+    <label><input type="checkbox" id="clean" checked> Also remove leftover browser-extension code (only needed if the file was saved with "Save page as")</label>
+  </div>
+  <div class="step">
+    <strong>Step 2 — Create the package</strong>
+    <button id="go" disabled>Extract audio and download ZIP</button>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="status" id="status">Choose the student HTML to begin.</div>
+  </div>
+  <div class="warn">
+    <strong>Important:</strong> The ZIP contains the new HTML and an <code>audio</code> folder. Upload both to the same location as your <code>pages</code> folder (for example, in GitHub Pages). Do not upload the HTML alone. If your page images are also embedded, run <code>optimize-student-book-fixed.html</code> too; the order does not matter.
+  </div>
+  <div class="step ar">
+    <strong>بالعربية</strong>
+    اختر ملف HTML الخاص بالطالب. ستُستخرج ملفات الصوت من داخل الكود إلى مجلد <code>audio</code>، ثم يُنشأ ملف ZIP. بعد فك الضغط، ارفع ملف HTML ومجلد <code>audio</code> مع مجلد <code>pages</code> في المكان نفسه.
+  </div>
+</div>
+<script>
+(function(){
+ 'use strict';
+ const fileInput=document.getElementById('file'),go=document.getElementById('go'),status=document.getElementById('status'),fill=document.getElementById('fill'),fileInfo=document.getElementById('fileInfo'),clean=document.getElementById('clean');
+ let selected=null;
+ const say=t=>status.textContent=t;
+ const progress=p=>fill.style.width=Math.max(0,Math.min(100,p))+'%';
+ const tick=()=>new Promise(r=>setTimeout(r,0));
+ const mb=n=>(n/1024/1024).toFixed(1)+' MB';
+ const EXT={'audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/aac':'aac','audio/wav':'wav','audio/x-wav':'wav','audio/ogg':'ogg','audio/webm':'webm'};
+ function safeName(s){return (s||'student-book').replace(/\.html?$/i,'').replace(/[\\/:*?"<>|]/g,'').trim()||'student-book';}
+ function b64ToBytes(b){const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+ function ensureJSZip(){
+   if(window.JSZip)return Promise.resolve(window.JSZip);
+   if(window.zipLoading)return window.zipLoading;
+   window.zipLoading=new Promise((resolve,reject)=>{
+     const s=document.createElement('script');
+     s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+     s.onload=()=>window.JSZip?resolve(window.JSZip):reject(new Error('ZIP library did not initialize.'));
+     s.onerror=()=>reject(new Error('Could not load the ZIP library. Check the internet connection and try again.'));
+     document.head.appendChild(s);
+   });
+   return window.zipLoading;
+ }
+ fileInput.addEventListener('change',()=>{
+   selected=fileInput.files&&fileInput.files[0]||null;
+   go.disabled=!selected;
+   fileInfo.textContent=selected?selected.name+' — '+mb(selected.size):'No file selected.';
+   say(selected?'Ready. Click the blue button.':'Choose the student HTML to begin.');
+   progress(0);
+ });
+ go.addEventListener('click',async()=>{
+   if(!selected)return;
+   go.disabled=true;fileInput.disabled=true;progress(0);
+   try{
+     say('Reading the file…');
+     const source=await selected.text();
+     const re=/data:(audio\/[a-z0-9.+\-]+);base64,([A-Za-z0-9+\/=]+)/gi;
+     const seen=new Map(),files=[],parts=[];
+     let last=0,m;
+     while((m=re.exec(source))){
+       let path=seen.get(m[2]);
+       if(!path){
+         const n=files.length+1;
+         path='audio/a'+String(n).padStart(2,'0')+'.'+(EXT[m[1].toLowerCase()]||'mp3');
+         seen.set(m[2],path);files.push({path,b64:m[2]});
+       }
+       parts.push(source.slice(last,m.index),path);
+       last=m.index+m[0].length;
+     }
+     if(!files.length)throw new Error('No embedded audio was found in this file. It may already be optimized.');
+     parts.push(source.slice(last));
+     let html=parts.join('');
+     if(clean.checked){
+       html=html.replace(/<script[^>]*src="chrome-extension:\/\/[^"]*"[^>]*><\/script>/g,'')
+                .replace(/<style id="stndz-[^"]*"[^>]*>[\s\S]*?<\/style>/g,'')
+                .replace(/<style>@font-face \{[^<]*chrome-extension:\/\/[^<]*<\/style>/g,'')
+                .replace(/\sdata-transover-options-loaded="true"/g,'');
+     }
+     const JSZip=await ensureJSZip();
+     const zip=new JSZip();
+     let audioBytes=0;
+     for(let i=0;i<files.length;i++){
+       say('Extracting audio '+(i+1)+' of '+files.length+'…');
+       const bytes=b64ToBytes(files[i].b64);
+       audioBytes+=bytes.length;
+       zip.file(files[i].path,bytes);
+       progress(((i+1)/files.length)*80);
+       await tick();
+     }
+     const base=safeName(selected.name);
+     zip.file(base+'.html',html);
+     zip.file('README-ar.txt',
+       'طريقة الاستخدام:\r\n'+
+       '1) فك ضغط ملف ZIP.\r\n'+
+       '2) ارفع ملف HTML ومجلد audio ومجلد pages إلى المكان نفسه.\r\n'+
+       '3) لا ترفع ملف HTML وحده؛ يجب أن يبقى مجلد audio بجانبه.\r\n');
+     say('Creating ZIP package…');
+     const blob=await zip.generateAsync({type:'blob',compression:'STORE'},meta=>progress(80+meta.percent*0.2));
+     const url=URL.createObjectURL(blob);
+     const a=document.createElement('a');a.href=url;a.download=base+'-audio-package.zip';a.click();
+     setTimeout(()=>URL.revokeObjectURL(url),60000);
+     progress(100);
+     say('Done. '+files.length+' audio files extracted ('+mb(audioBytes)+').\nHTML size: '+mb(selected.size)+' → '+mb(new Blob([html]).size)+'.\nExtract the ZIP and upload the HTML with its audio folder.');
+   }catch(err){say('Error: '+(err&&err.message?err.message:String(err)));}
+   finally{go.disabled=false;fileInput.disabled=false;}
+ });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimize Student Book</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:24px;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f5fa;color:#17233d}.wrap{max-width:760px;margin:32px auto;background:#fff;border:1px solid #dce3f0;border-radius:18px;padding:26px;box-shadow:0 12px 36px #17233d12}h1{font-size:25px;margin:0 0 8px}p{margin:8px 0 16px}.sub{color:#53627b}.step{background:#f4f7fc;border-radius:12px;padding:14px;margin:18px 0}.step strong{display:block;margin-bottom:4px}input[type=file]{display:block;width:100%;margin:16px 0;padding:14px;border:1px dashed #9aa9c3;border-radius:10px;background:#fafcff}button{border:0;border-radius:10px;padding:13px 20px;background:#2463d3;color:#fff;font-size:16px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.bar{height:12px;background:#e6ebf4;border-radius:20px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:#2463d3;transition:width .15s}.status{padding:12px;background:#f4f7fc;border-radius:10px;min-height:48px;white-space:pre-wrap}.warn{color:#815400;background:#fff7e2;border-radius:10px;padding:12px}.good{color:#146b37}.ar{direction:rtl;text-align:right}small{color:#66748b}code{background:#eef2f8;padding:2px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Optimize the exported student book</h1>
+  <p class="sub">Convert your existing single-file student HTML into a smaller HTML file plus separately optimized page images. Everything runs locally in this browser; your book is not uploaded to a server.</p>
+  <div class="step">
+    <strong>Step 1 — Choose your existing student HTML</strong>
+    <p>Choose the large file that currently takes about 47 MB to load (the exported student book), not the teacher editor. The tool accepts exports where a hidden teacher-code callback still mentions RF_PAGE_DATA; it removes the actual Base64 array only.</p>
+    <input id="file" type="file" accept=".html,.htm,text/html">
+    <small id="fileInfo">No file selected.</small>
+  </div>
+  <div class="step">
+    <strong>Step 2 — Create the optimized package</strong>
+    <p>The tool extracts the embedded page images, converts them to WebP where supported, and creates a ZIP containing the student HTML and a <code>pages</code> folder. This is necessary because one standalone HTML cannot display embedded page images progressively before the whole file downloads.</p>
+    <button id="go" disabled>Optimize student book and download ZIP</button>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="status" id="status">Choose the existing student HTML to begin.</div>
+  </div>
+  <div class="warn">
+    <strong>Important:</strong> The result is a ZIP package, not a standalone HTML. After extracting it, upload the student HTML file and its <code>pages</code> folder together to the same location in your GitHub Pages repository. The browser will then fetch only the current and nearby page images instead of downloading all 105 pages in one 47 MB HTML document.
+  </div>
+  <div class="step ar">
+    <strong>بالعربية</strong>
+    اختر ملف HTML الكبير الخاص بالطالب، وليس ملف المعلم. ستُستخرج صور الصفحات تلقائياً داخل مجلد <code>pages</code>، ثم يُنشأ ملف ZIP. بعد فك الضغط، ارفع ملف الطالب ومجلد الصور معاً إلى GitHub Pages في المستوى نفسه.
+  </div>
+</div>
+<script>
+(function(){
+ 'use strict';
+ const fileInput=document.getElementById('file');
+ const go=document.getElementById('go');
+ const status=document.getElementById('status');
+ const fill=document.getElementById('fill');
+ const fileInfo=document.getElementById('fileInfo');
+ let selected=null;
+ const say=t=>status.textContent=t;
+ const progress=p=>fill.style.width=Math.max(0,Math.min(100,p))+'%';
+ function safeName(s){return (s||'student-book').replace(/\.html?$/i,'').replace(/[\\/:*?"<>|]/g,'').trim()||'student-book';}
+ async function ensureJSZip(){
+   if(window.JSZip)return window.JSZip;
+   if(window.zipLoading)return window.zipLoading;
+   window.zipLoading=new Promise((resolve,reject)=>{
+     const s=document.createElement('script');
+     s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+     s.onload=()=>window.JSZip?resolve(window.JSZip):reject(new Error('ZIP library did not initialize.'));
+     s.onerror=()=>reject(new Error('Could not load the ZIP library. Check the internet connection and try again.'));
+     document.head.appendChild(s);
+   });
+   return window.zipLoading;
+ }
+ function findJsonArrayEnd(source, openIndex){
+   let depth=0, inString=false, escaped=false;
+   for(let i=openIndex;i<source.length;i++){
+     const ch=source[i];
+     if(inString){
+       if(escaped)escaped=false;
+       else if(ch==='\\')escaped=true;
+       else if(ch==='"')inString=false;
+       continue;
+     }
+     if(ch==='"'){inString=true;continue;}
+     if(ch==='[')depth++;
+     else if(ch===']'){
+       depth--;
+       if(depth===0)return i+1;
+     }
+   }
+   throw new Error('The embedded page-image array is incomplete. Please choose the original exported student HTML again.');
+ }
+ function getEmbeddedPages(source){
+   // Match the actual JSON array, not every later reference/assignment to RF_PAGE_DATA.
+   const re=/window\.RF_PAGE_DATA\s*=\s*\[/g;
+   const match=re.exec(source);
+   if(!match)throw new Error('This HTML does not contain the embedded page-image array. Select the large exported student HTML (about 47 MB), not the teacher editor.');
+   const openIndex=source.indexOf('[',match.index+match[0].indexOf('='));
+   const end=findJsonArrayEnd(source,openIndex);
+   let pages;
+   try{pages=JSON.parse(source.slice(openIndex,end));}
+   catch(e){throw new Error('The embedded image array could not be decoded as JSON. The selected student HTML may be incomplete.');}
+   if(!Array.isArray(pages)||!pages.length||!pages.every(x=>typeof x==='string'&&/^data:image\//i.test(x)))
+     throw new Error('The embedded page list is empty or contains an unsupported image format.');
+   let removeEnd=end;
+   while(source[removeEnd]===' '||source[removeEnd]==='\r'||source[removeEnd]==='\n'||source[removeEnd]==='\t')removeEnd++;
+   if(source[removeEnd]===';')removeEnd++;
+   return {pages,start:match.index,end:removeEnd,arrayEnd:end};
+ }
+ async function toBlobFromDataUrl(url){
+   const response=await fetch(url);
+   if(!response.ok)throw new Error('Could not decode one embedded page image.');
+   return response.blob();
+ }
+ async function optimizeImage(dataUrl,mime,quality){
+   const original=await toBlobFromDataUrl(dataUrl);
+   let bitmap=null,img=null,obj='';
+   try{
+     if('createImageBitmap' in window) bitmap=await createImageBitmap(original);
+     else{
+       obj=URL.createObjectURL(original);
+       img=await new Promise((resolve,reject)=>{const x=new Image();x.onload=()=>resolve(x);x.onerror=()=>reject(new Error('A page image could not be decoded.'));x.src=obj;});
+     }
+     const w=bitmap?bitmap.width:img.naturalWidth;
+     const h=bitmap?bitmap.height:img.naturalHeight;
+     if(!w||!h)throw new Error('A page image has zero dimensions.');
+     const scale=Math.min(1,1600/w);
+     const canvas=document.createElement('canvas');
+     canvas.width=Math.max(1,Math.round(w*scale));
+     canvas.height=Math.max(1,Math.round(h*scale));
+     const ctx=canvas.getContext('2d',{alpha:false});
+     ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+     ctx.drawImage(bitmap||img,0,0,canvas.width,canvas.height);
+     const out=await new Promise(resolve=>canvas.toBlob(resolve,mime,quality));
+     if(!out)throw new Error('The browser could not encode a page image.');
+     return out;
+   }finally{if(bitmap)bitmap.close();if(obj)URL.revokeObjectURL(obj);}
+ }
+ function patchHtml(source,pageCount,ext,extracted){
+   const marker=extracted||getEmbeddedPages(source);
+   // Remove only the real, embedded JSON array. The student HTML still contains
+   // hidden teacher-code text such as `window.RF_PAGE_DATA=pages;`; that is not
+   // image data and must not trigger the large-array safety check.
+   const dataDecl='window.RF_PAGE_COUNT='+pageCount+';window.RF_PAGE_EXT='+JSON.stringify(ext)+';';
+   let out=source.slice(0,marker.start)+dataDecl+source.slice(marker.end);
+
+   const oldPattern=/const\s+src\s*=\s*\(i\)\s*=>\s*Array\.isArray\(window\.RF_PAGE_DATA\)[\s\S]*?;/;
+   const newSrc='const src = (i) => "pages/p-" + String(i + 1).padStart(3, "0") + "." + (window.RF_PAGE_EXT || "'+ext+'");';
+   if(!oldPattern.test(out))throw new Error('The student page-image loader did not match this book version. The original file has not been changed.');
+   out=out.replace(oldPattern,newSrc);
+   out=out.replace(/let\s+N\s*=\s*Array\.isArray\(window\.RF_PAGE_DATA\)[^;]*;/,
+     'let N = Number(window.RF_PAGE_COUNT) || '+pageCount+';');
+   out=out.replace(/N\s*=\s*Array\.isArray\(window\.RF_PAGE_DATA\)[^;]*;/g,
+     'N = Number(window.RF_PAGE_COUNT) || '+pageCount+';');
+
+   // Verify that no Base64 page-image array remains; don't reject harmless runtime
+   // references or the teacher PDF-upload callback retained in the hidden source.
+   if(/window\.RF_PAGE_DATA\s*=\s*\[\s*["']data:image\//i.test(out))
+     throw new Error('A Base64 page-image array is still present after patching. The package was not created.');
+   if(!out.includes('window.RF_PAGE_COUNT='+pageCount))
+     throw new Error('The page count could not be written into the optimized student HTML.');
+   return out;
+ }
+ fileInput.addEventListener('change',()=>{
+   selected=fileInput.files&&fileInput.files[0]||null;
+   go.disabled=!selected;
+   fileInfo.textContent=selected?selected.name+' — '+(selected.size/1024/1024).toFixed(1)+' MB':'No file selected.';
+   say(selected?'Ready. Click the blue button to create the optimized ZIP.':'Choose the existing student HTML to begin.');
+   progress(0);
+ });
+ go.addEventListener('click',async()=>{
+   if(!selected)return;
+   go.disabled=true;fileInput.disabled=true;progress(0);
+   try{
+     say('Reading the student HTML file…');
+     const source=await selected.text();
+     const extracted=getEmbeddedPages(source);
+     const pages=extracted.pages;
+     say('Found '+pages.length+' embedded page images. Preparing the optimized package…');
+     const JSZip=await ensureJSZip();
+     const zip=new JSZip();
+     const probe=document.createElement('canvas');
+     const webp=probe.toDataURL('image/webp').startsWith('data:image/webp');
+     const mime=webp?'image/webp':'image/jpeg';
+     const ext=webp?'webp':'jpg';
+     const quality=webp?0.88:0.90;
+     for(let i=0;i<pages.length;i++){
+       say('Optimizing page '+(i+1)+' of '+pages.length+'…');
+       const image=await optimizeImage(pages[i],mime,quality);
+       zip.file('pages/p-'+String(i+1).padStart(3,'0')+'.'+ext,image);
+       progress(((i+1)/pages.length)*85);
+     }
+     say('Removing embedded images from the HTML…');
+     const studentHtml=patchHtml(source,pages.length,ext,extracted);
+     const base=safeName(selected.name);
+     zip.file(base+'.html',studentHtml);
+     zip.file('README-ar.txt',
+       'طريقة الاستخدام:\r\n'+
+       '1) فك ضغط ملف ZIP.\r\n'+
+       '2) ارفع ملف HTML ومجلد pages كاملًا إلى GitHub Pages في المستوى نفسه.\r\n'+
+       '3) لا ترفع ملف HTML وحده؛ يجب أن يبقى مجلد pages بجانبه.\r\n'+
+       '4) سيحمّل الطالب الصفحات عند الحاجة بدل تنزيل الكتاب كله عند البداية.\r\n');
+     say('Creating ZIP package…');
+     const blob=await zip.generateAsync({type:'blob',compression:'STORE'},meta=>progress(85+(meta.percent*0.15)));
+     const url=URL.createObjectURL(blob);
+     const a=document.createElement('a');a.href=url;a.download=base+'-optimized-package.zip';a.click();
+     setTimeout(()=>URL.revokeObjectURL(url),60000);
+     progress(100);
+     say('Done. Your optimized ZIP has downloaded. Extract it, then upload the HTML file and pages folder together to GitHub Pages.');
+   }catch(err){say('Error: '+(err&&err.message?err.message:String(err)));}
+   finally{go.disabled=false;fileInput.disabled=false;}
+ });
+})();
+</script>
+</body>
+</html>

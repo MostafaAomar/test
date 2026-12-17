@@ -1,0 +1,250 @@
+﻿{
+    "version":  1,
+    "source":  "rafeeq-activities (5).json",
+    "examples":  [
+                     {
+                         "id":  "g5-p08-q1",
+                         "page":  8,
+                         "x":  91,
+                         "y":  48,
+                         "type":  "choice",
+                         "lang":  "en",
+                         "label":  "P8 Q1",
+                         "prompt":  "My mother (is / are) 38 years old.",
+                         "options":  [
+                                         "is",
+                                         "are"
+                                     ],
+                         "correct":  0,
+                         "choicePoints":  [
+                                              {
+                                                  "x":  0.5964295405209841,
+                                                  "y":  0.4244819253177966
+                                              },
+                                              {
+                                                  "x":  0.6502803907380608,
+                                                  "y":  0.424266750529661
+                                              }
+                                          ]
+                     },
+                     {
+                         "id":  "g5-p05-e01",
+                         "page":  5,
+                         "x":  78.39143786127167,
+                         "y":  18.454034391534393,
+                         "type":  "fill",
+                         "lang":  "en",
+                         "label":  "P5 E1",
+                         "prompt":  "Complete: I wash my hands in ____. We do chemical experiments in ____. I borrow books from ____. There are sixteen desks in our ____. They work on computers in the ____. We play games in the ____.",
+                         "blanks":  [
+                                        "bathroom",
+                                        "science lab",
+                                        "library",
+                                        "classroom",
+                                        "computer lab",
+                                        "playground"
+                                    ],
+                         "blankBoxes":  [
+                                            {
+                                                "x":  41.410404624277454,
+                                                "y":  29.767195767195766,
+                                                "width":  21,
+                                                "height":  3
+                                            },
+                                            {
+                                                "x":  55.23699421965318,
+                                                "y":  33.39153439153439,
+                                                "width":  23,
+                                                "height":  3
+                                            },
+                                            {
+                                                "x":  42.27745664739884,
+                                                "y":  36.804232804232804,
+                                                "width":  20,
+                                                "height":  3
+                                            },
+                                            {
+                                                "x":  48,
+                                                "y":  40.216931216931215,
+                                                "width":  20,
+                                                "height":  3
+                                            },
+                                            {
+                                                "x":  49.30057803468208,
+                                                "y":  43.523809523809526,
+                                                "width":  20,
+                                                "height":  3
+                                            },
+                                            {
+                                                "x":  40.25433526011561,
+                                                "y":  47.042328042328045,
+                                                "width":  20,
+                                                "height":  3
+                                            }
+                                        ],
+                         "uiAnchor":  "right"
+                     },
+                     {
+                         "id":  "g5-p06-u01-ex3-audio",
+                         "page":  6,
+                         "x":  63.02234081041968,
+                         "y":  9.130031779661017,
+                         "type":  "listen",
+                         "lang":  "en",
+                         "label":  "U1 E3 audio",
+                         "prompt":  "Listen and match: Where are they?. Match Nader, Majed, Maha, Dana and Lama to the correct school places.",
+                         "audio":  "audio/grade5/u1/ex3.mp3",
+                         "audioUnit":  1,
+                         "audioExercise":  "3",
+                         "bookExercise":  "3",
+                         "answerStatus":  "awaiting_audio_transcript",
+                         "solution":  "1. Nader â€” science lab\n2. Majed â€” computer lab\n3. Maha â€” classroom\n4. Dana â€” playground\n5. Lama â€” library",
+                         "uiAnchor":  "right"
+                     },
+                     {
+                         "id":  "g5-p05-e02",
+                         "page":  5,
+                         "x":  48.62265173410404,
+                         "y":  52.708333333333336,
+                         "type":  "match",
+                         "lang":  "en",
+                         "label":  "P5 E2",
+                         "prompt":  "Match the classroom rules to the pictures",
+                         "pairs":  [
+                                       [
+                                           "Leave my mobile phone at home",
+                                           "No mobile phone"
+                                       ],
+                                       [
+                                           "Raise my hand before speaking",
+                                           "Raise hand"
+                                       ],
+                                       [
+                                           "Arrive on time",
+                                           "Clock"
+                                       ],
+                                       [
+                                           "Be quiet in the classroom",
+                                           "Be quiet"
+                                       ],
+                                       [
+                                           "Keep my classroom clean",
+                                           "Use the bin"
+                                       ],
+                                       [
+                                           "Say please and thank you",
+                                           "Polite words"
+                                       ]
+                                   ],
+                         "matchPoints":  [
+                                             {
+                                                 "left":  {
+                                                              "x":  0.6430635838150289,
+                                                              "y":  0.5650793650793651
+                                                          },
+                                                 "right":  {
+                                                               "x":  0.7547033285094067,
+                                                               "y":  0.6546610169491526
+                                                           }
+                                             },
+                                             {
+                                                 "left":  {
+                                                              "x":  0.6242774566473989,
+                                                              "y":  0.6306878306878307
+                                                          },
+                                                 "right":  {
+                                                               "x":  0.7547033285094067,
+                                                               "y":  0.5434322033898306
+                                                           }
+                                             },
+                                             {
+                                                 "left":  {
+                                                              "x":  0.43352601156069365,
+                                                              "y":  0.6973544973544974
+                                                          },
+                                                 "right":  {
+                                                               "x":  0.7474674384949349,
+                                                               "y":  0.8072033898305084
+                                                           }
+                                             },
+                                             {
+                                                 "left":  {
+                                                              "x":  0.5578034682080925,
+                                                              "y":  0.7619047619047619
+                                                          },
+                                                 "right":  {
+                                                               "x":  0.7489146164978292,
+                                                               "y":  0.7213983050847458
+                                                           }
+                                             },
+                                             {
+                                                 "left":  {
+                                                              "x":  0.5621387283236994,
+                                                              "y":  0.8253968253968254
+                                                          },
+                                                 "right":  {
+                                                               "x":  0.7532561505065123,
+                                                               "y":  0.5932203389830508
+                                                           }
+                                             },
+                                             {
+                                                 "left":  {
+                                                              "x":  0.5982658959537572,
+                                                              "y":  0.8931216931216931
+                                                          },
+                                                 "right":  {
+                                                               "x":  0.7474674384949349,
+                                                               "y":  0.8898305084745762
+                                                           }
+                                             }
+                                         ],
+                         "uiAnchor":  "right"
+                     },
+                     {
+                         "id":  "a1797261583953",
+                         "page":  8,
+                         "x":  52.89435600578871,
+                         "y":  17.478813559322035,
+                         "type":  "read",
+                         "lang":  "en",
+                         "label":  "",
+                         "prompt":  "",
+                         "text":  "My mother is 38 years old. She is kind and beautiful. \nShe has got short brown hair. She works as a teacher \nin a school. She cooks very well. She does all the \nhousework. She often helps me do my homework. She \nsometimes plays with me. She loves my brother and \nme very much. I love my mother, she is the best.",
+                         "options":  [
+
+                                     ],
+                         "correct":  0,
+                         "blanks":  [
+
+                                    ],
+                         "pairs":  [
+
+                                   ],
+                         "choicePoints":  [
+
+                                          ],
+                         "youtubeUrl":  "",
+                         "videoBox":  null,
+                         "audio":  null,
+                         "uiAnchor":  "left"
+                     },
+                     {
+                         "id":  "g5-p07-e07",
+                         "page":  7,
+                         "x":  92,
+                         "y":  76,
+                         "type":  "write",
+                         "lang":  "en",
+                         "label":  "P7 E7",
+                         "prompt":  "Write two things they don\u0027t have to do",
+                         "text":  "They don\u0027t have to do their homework at school. They don\u0027t have to bring a sandwich with them.",
+                         "writeBox":  {
+                                          "x":  10.144717800289435,
+                                          "y":  64.08898305084746,
+                                          "width":  69.00144717800289,
+                                          "height":  29.94915254237288
+                                      },
+                         "modelAnswer":  "They don\u0027t have to do their homework at school. They don\u0027t have to bring a sandwich with them."
+                     }
+                 ]
+}
